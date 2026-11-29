@@ -25,7 +25,8 @@ function la_unica_whatsapp_number() {
 
 function la_unica_whatsapp_link( $label, $button = false ) {
 	$number  = preg_replace( '/\D/', '', la_unica_whatsapp_number() );
-	$message = 'Hola, me gustaría recibir información sobre Multitienda La Única ☝️';
+	// PHP genera los caracteres UTF-8 antes de aplicar rawurlencode una vez.
+	$message = "Hola, me gustar\u{00ED}a recibir informaci\u{00F3}n sobre Multitienda La \u{00DA}nica \u{261D}\u{FE0F}";
 	$url     = 'https://wa.me/' . $number . '?text=' . rawurlencode( $message );
 	?>
 	<a class="whatsapp-link<?php echo $button ? ' button-primary' : ''; ?>" href="<?php echo esc_url( $url ); ?>">
