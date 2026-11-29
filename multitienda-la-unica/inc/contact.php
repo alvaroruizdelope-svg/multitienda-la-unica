@@ -25,7 +25,7 @@ function la_unica_whatsapp_number() {
 
 function la_unica_whatsapp_link( $label, $button = false ) {
 	$number  = preg_replace( '/\D/', '', la_unica_whatsapp_number() );
-	$message = __( 'Hola, me gustaría recibir información sobre Multitienda La Única.', 'multitienda-la-unica' );
+	$message = 'Hola, me gustaría recibir información sobre Multitienda La Única ☝️';
 	$url     = 'https://wa.me/' . $number . '?text=' . rawurlencode( $message );
 	?>
 	<a class="whatsapp-link<?php echo $button ? ' button-primary' : ''; ?>" href="<?php echo esc_url( $url ); ?>">

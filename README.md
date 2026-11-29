@@ -46,4 +46,4 @@ La activación y las actualizaciones del tema no ejecutan el importador. Si vuel
 
 - **Todo el catálogo** abre los enlaces a la tienda, los orígenes configurados, las ofertas y las categorías y subcategorías de WooCommerce. Las categorías nuevas aparecen automáticamente. Puedes cerrar el menú con **Cerrar catálogo**, con **Escape** o pulsando fuera.
 - **Apariencia → Personalizar → Atención por WhatsApp** permite cambiar el número. Introduce el número internacional con el prefijo del país y pulsa **Publicar** en el Personalizador para guardar el ajuste. El valor inicial es **+34 643 80 08 26**.
-- Comprueba que los enlaces abren WhatsApp con el texto «Hola, me gustaría recibir información sobre Multitienda La Única.» en la barra superior, la sección **Estamos cerca de ti** y el pie. La sección aparece también en la página existente con slug `contacto` o `contact`.
+- Comprueba que los enlaces abren WhatsApp con el texto «Hola, me gustaría recibir información sobre Multitienda La Única ☝️» en la barra superior, la sección **Estamos cerca de ti** y el pie. La sección aparece también en la página existente con slug `contacto` o `contact`.
