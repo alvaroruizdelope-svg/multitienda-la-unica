@@ -2,7 +2,8 @@
 	<div class="wrap footer-content">
 		<div>
 			<h2><?php esc_html_e( 'Multitienda La Única', 'multitienda-la-unica' ); ?></h2>
-			<p><?php esc_html_e( 'Información del negocio y datos de contacto pendientes de confirmación.', 'multitienda-la-unica' ); ?></p>
+			<p><?php esc_html_e( 'Atención al cliente', 'multitienda-la-unica' ); ?></p>
+			<?php la_unica_whatsapp_link( 'WhatsApp · ' . la_unica_whatsapp_number() ); ?>
 		</div>
 		<nav aria-label="<?php esc_attr_e( 'Información y políticas', 'multitienda-la-unica' ); ?>">
 			<?php if ( has_nav_menu( 'footer' ) ) : ?>

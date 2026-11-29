@@ -172,3 +172,47 @@ function la_unica_home_products( $type, $attributes, $empty_message ) {
 if ( is_admin() ) {
 	require_once get_theme_file_path( '/inc/demo-importer.php' );
 }
+
+function la_unica_origin_links() {
+	$taxonomy = get_taxonomy( 'pa_origen' );
+	if ( ! $taxonomy ) {
+		return array();
+	}
+
+	$origins = array(
+		'espana'   => __( 'Productos españoles', 'multitienda-la-unica' ),
+		'colombia' => __( 'Productos colombianos', 'multitienda-la-unica' ),
+	);
+	$links = array();
+
+	foreach ( $origins as $slug => $label ) {
+		$term = get_term_by( 'slug', $slug, $taxonomy->name );
+		if ( ! $term ) {
+			continue;
+		}
+
+		$url = $taxonomy->public
+			? get_term_link( $term )
+			: add_query_arg( 'filter_origen', $term->slug, la_unica_shop_url() );
+
+		if ( ! is_wp_error( $url ) ) {
+			$links[ $slug ] = array( 'label' => $label, 'url' => $url );
+		}
+	}
+	return $links;
+}
+
+require_once get_theme_file_path( '/inc/contact.php' );
+
+function la_unica_catalog_offers( $query ) {
+	if ( ! is_shop() || '1' !== ( $_GET['la_unica_ofertas'] ?? '' ) ) {
+		return;
+	}
+	$ids      = wc_get_product_ids_on_sale();
+	$included = $query->get( 'post__in' );
+	if ( $included ) {
+		$ids = array_intersect( $ids, $included );
+	}
+	$query->set( 'post__in', $ids ?: array( 0 ) );
+}
+add_action( 'woocommerce_product_query', 'la_unica_catalog_offers' );

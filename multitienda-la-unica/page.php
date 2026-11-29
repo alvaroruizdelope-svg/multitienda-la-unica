@@ -7,5 +7,8 @@
 			<?php wp_link_pages(); ?>
 		</article>
 	<?php endwhile; ?>
+	<?php if ( is_page( array( 'contacto', 'contact' ) ) && ! post_password_required( get_queried_object_id() ) ) : ?>
+		<?php get_template_part( 'template-parts/whatsapp-contact' ); ?>
+	<?php endif; ?>
 </main>
 <?php get_footer(); ?>

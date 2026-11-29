@@ -31,3 +31,30 @@
 	mobile.addEventListener('change', syncLayout);
 	syncLayout();
 })();
+
+(() => {
+	const catalog = document.querySelector('.catalog-menu');
+	if (!catalog) return;
+
+	const summary = catalog.querySelector('summary');
+	const close = catalog.querySelector('.catalog-close');
+	close.hidden = false;
+
+	function closeCatalog(restoreFocus) {
+		catalog.open = false;
+		if (restoreFocus) summary.focus();
+	}
+
+	close.addEventListener('click', () => closeCatalog(true));
+	document.addEventListener('click', (event) => {
+		if (catalog.open && !catalog.contains(event.target)) {
+			closeCatalog(catalog.contains(document.activeElement));
+		}
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && catalog.open) {
+			event.preventDefault();
+			closeCatalog(catalog.contains(document.activeElement));
+		}
+	});
+})();

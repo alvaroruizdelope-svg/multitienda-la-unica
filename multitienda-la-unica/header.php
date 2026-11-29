@@ -12,7 +12,7 @@
 	<div class="topbar">
 		<div class="wrap topbar-content">
 			<span><?php esc_html_e( 'Tienda online', 'multitienda-la-unica' ); ?></span>
-			<a href="<?php echo esc_url( la_unica_contact_url() ); ?>"><?php esc_html_e( 'Atención al cliente', 'multitienda-la-unica' ); ?></a>
+			<?php la_unica_whatsapp_link( __( 'Atención por WhatsApp', 'multitienda-la-unica' ) ); ?>
 		</div>
 	</div>
 	<div class="wrap header-content">
@@ -37,7 +37,10 @@
 		<?php endif; ?>
 	</div>
 	<div class="nav-bar">
-		<div class="wrap">
+		<div class="wrap nav-layout">
+			<?php if ( function_exists( 'WC' ) ) : ?>
+				<?php get_template_part( 'template-parts/catalog-menu' ); ?>
+			<?php endif; ?>
 			<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" hidden><?php esc_html_e( 'Menú', 'multitienda-la-unica' ); ?></button>
 			<nav id="primary-navigation" aria-label="<?php esc_attr_e( 'Navegación principal', 'multitienda-la-unica' ); ?>">
 				<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'fallback_cb' => 'la_unica_primary_menu' ) ); ?>

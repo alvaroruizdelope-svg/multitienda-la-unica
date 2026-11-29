@@ -2,7 +2,7 @@
 <main id="contenido" class="wrap home-content" tabindex="-1">
 	<section class="hero">
 		<div class="hero-copy">
-			<h1><?php esc_html_e( 'Todo lo que necesitas, en un mismo lugar.', 'multitienda-la-unica' ); ?></h1>
+			<h1><?php esc_html_e( 'Todo lo que necesitas, en un solo lugar.', 'multitienda-la-unica' ); ?></h1>
 			<p><?php esc_html_e( 'Descubre nuestros productos y novedades.', 'multitienda-la-unica' ); ?></p>
 			<?php if ( function_exists( 'WC' ) ) : ?>
 				<a class="button-primary" href="<?php echo esc_url( la_unica_shop_url() ); ?>"><?php esc_html_e( 'Ver productos', 'multitienda-la-unica' ); ?> <span aria-hidden="true">→</span></a>
@@ -60,5 +60,6 @@
 			<li><a href="<?php echo esc_url( la_unica_contact_url() ); ?>"><?php esc_html_e( 'Atención al cliente', 'multitienda-la-unica' ); ?></a></li>
 		</ul>
 	</section>
+	<?php get_template_part( 'template-parts/whatsapp-contact' ); ?>
 </main>
 <?php get_footer(); ?>

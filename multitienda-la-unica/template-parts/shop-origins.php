@@ -7,31 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$taxonomy = get_taxonomy( 'pa_origen' );
-if ( ! $taxonomy ) {
-	return;
-}
-
-$origins = array(
-	'espana'   => __( 'Productos españoles', 'multitienda-la-unica' ),
-	'colombia' => __( 'Productos colombianos', 'multitienda-la-unica' ),
-);
-$links = array();
-
-foreach ( $origins as $slug => $label ) {
-	$term = get_term_by( 'slug', $slug, $taxonomy->name );
-	if ( ! $term ) {
-		continue;
-	}
-
-	$url = $taxonomy->public
-		? get_term_link( $term )
-		: add_query_arg( 'filter_origen', $term->slug, la_unica_shop_url() );
-
-	if ( ! is_wp_error( $url ) ) {
-		$links[ $slug ] = array( 'label' => $label, 'url' => $url );
-	}
-}
+$links = la_unica_origin_links();
 
 if ( ! $links ) {
 	return;
