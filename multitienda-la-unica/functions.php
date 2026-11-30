@@ -130,9 +130,23 @@ add_action( 'after_setup_theme', 'la_unica_woocommerce_wrappers', 20 );
 
 function la_unica_shop_open() {
 	echo '<main id="contenido" class="wrap inner-page" tabindex="-1">';
+	if ( is_array( get_query_var( 'la_unica_catalog' ) ) ) {
+		remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30 );
+		remove_action( 'woocommerce_no_products_found', 'wc_no_products_found', 10 );
+		add_action( 'woocommerce_no_products_found', 'la_unica_catalog_empty', 10 );
+		echo '<div class="catalog-layout">';
+		get_template_part( 'template-parts/catalog-filters' );
+		echo '<div class="catalog-results">';
+		if ( is_search() && have_posts() ) {
+			la_unica_catalog_back_link();
+		}
+	}
 }
 
 function la_unica_shop_close() {
+	if ( is_array( get_query_var( 'la_unica_catalog' ) ) ) {
+		echo '</div></div>';
+	}
 	echo '</main>';
 }
 
@@ -149,6 +163,12 @@ function la_unica_product_availability() {
 		$availability = __( 'Disponible', 'multitienda-la-unica' );
 	}
 	printf( '<p class="product-availability">%s</p>', esc_html( $availability ) );
+	if ( is_array( get_query_var( 'la_unica_catalog' ) ) && taxonomy_exists( 'pa_origen' ) ) {
+		$origin = $product->get_attribute( 'pa_origen' );
+		if ( '' !== $origin ) {
+			printf( '<p class="product-availability">%s</p>', esc_html( sprintf( __( 'Origen: %s', 'multitienda-la-unica' ), $origin ) ) );
+		}
+	}
 }
 add_action( 'woocommerce_after_shop_loop_item_title', 'la_unica_product_availability', 15 );
 
@@ -203,6 +223,7 @@ function la_unica_origin_links() {
 }
 
 require_once get_theme_file_path( '/inc/contact.php' );
+require_once get_theme_file_path( '/inc/catalog-filters.php' );
 
 function la_unica_catalog_offers( $query ) {
 	if ( ! is_shop() || '1' !== ( $_GET['la_unica_ofertas'] ?? '' ) ) {

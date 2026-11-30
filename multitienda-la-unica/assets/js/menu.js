@@ -58,3 +58,13 @@
 		}
 	});
 })();
+
+(() => {
+	const panel = document.querySelector('.catalog-filter-panel');
+	if (!panel) return;
+
+	const mobile = window.matchMedia('(max-width: 47.99rem)');
+	const syncPanel = () => { panel.open = !mobile.matches; };
+	mobile.addEventListener('change', syncPanel);
+	syncPanel();
+})();

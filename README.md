@@ -47,3 +47,11 @@ La activación y las actualizaciones del tema no ejecutan el importador. Si vuel
 - **Todo el catálogo** abre los enlaces a la tienda, los orígenes configurados, las ofertas y las categorías y subcategorías de WooCommerce. Las categorías nuevas aparecen automáticamente. Puedes cerrar el menú con **Cerrar catálogo**, con **Escape** o pulsando fuera.
 - **Apariencia → Personalizar → Atención por WhatsApp** permite cambiar el número. Introduce el número internacional con el prefijo del país y pulsa **Publicar** en el Personalizador para guardar el ajuste. El valor inicial es **+34 643 80 08 26**.
 - Comprueba que los enlaces abren WhatsApp con el texto «Hola, me gustaría recibir información sobre Multitienda La Única ☝️» en la barra superior, la sección **Estamos cerca de ti** y el pie. La sección aparece también en la página existente con slug `contacto` o `contact`.
+
+## Fase 4 · Búsqueda y filtros
+
+- Escribe un nombre o palabras de la descripción en el buscador de la cabecera. Por ejemplo, con la demostración importada, prueba `AJI` y un término sin coincidencias.
+- En **Filtros y ordenación**, combina una categoría o subcategoría, un origen, un intervalo de precio y una disponibilidad. Prueba **Aperitivos → Patatas fritas**, **Colombia**, un máximo de **2,30** si el catálogo usa euros y la opción con existencias. El filtro de precios utiliza el rango de WooCommerce, con el precio de oferta cuando procede.
+- Prueba los dos órdenes por precio y **Novedades**. Si hay más productos que el tamaño de página del catálogo, avanza de página y recarga para confirmar que se conserva la búsqueda y los filtros.
+- **Limpiar filtros** conserva el término de búsqueda si lo hay. **Volver al catálogo completo** elimina también la búsqueda. En móvil, abre **Filtros y ordenación** con el botón desplegable.
+- Los resultados respetan la visibilidad y el ajuste de WooCommerce para ocultar productos agotados. Las búsquedas y combinaciones de filtros se marcan como `noindex`. Los archivos de categoría y origen sin filtros adicionales mantienen su comportamiento normal.
