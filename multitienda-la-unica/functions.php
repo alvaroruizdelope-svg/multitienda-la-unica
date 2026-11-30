@@ -237,3 +237,10 @@ function la_unica_catalog_offers( $query ) {
 	$query->set( 'post__in', $ids ?: array( 0 ) );
 }
 add_action( 'woocommerce_product_query', 'la_unica_catalog_offers' );
+
+function la_unica_account_menu_items( $items ) {
+	$allowed = array( 'dashboard', 'orders', 'edit-address', 'edit-account', 'customer-logout' );
+
+	return array_intersect_key( $items, array_flip( $allowed ) );
+}
+add_filter( 'woocommerce_account_menu_items', 'la_unica_account_menu_items', PHP_INT_MAX );
