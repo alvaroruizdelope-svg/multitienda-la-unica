@@ -55,3 +55,40 @@ La activación y las actualizaciones del tema no ejecutan el importador. Si vuel
 - Prueba los dos órdenes por precio y **Novedades**. Si hay más productos que el tamaño de página del catálogo, avanza de página y recarga para confirmar que se conserva la búsqueda y los filtros.
 - **Limpiar filtros** conserva el término de búsqueda si lo hay. **Volver al catálogo completo** elimina también la búsqueda. En móvil, abre **Filtros y ordenación** con el botón desplegable.
 - Los resultados respetan la visibilidad y el ajuste de WooCommerce para ocultar productos agotados. Las búsquedas y combinaciones de filtros se marcan como `noindex`. Los archivos de categoría y origen sin filtros adicionales mantienen su comportamiento normal.
+
+## Fase 10 · Cupones de primera compra
+
+El plugin **La Única — Cupones de primera compra** se instala por separado del tema. El archivo `dist/la-unica-primera-compra.zip` está listo para WordPress y el código se encuentra en `plugins/la-unica-primera-compra/`.
+
+### Instalar y configurar
+
+1. En tu WordPress local (7.0 o posterior), comprueba que WooCommerce 11.3.1 está activo.
+2. En **Plugins → Añadir plugin → Subir plugin**, selecciona `la-unica-primera-compra.zip`. Instálalo y actívalo.
+3. En **Marketing → Cupones**, edita el cupón que quieras restringir. Abre **Datos del cupón → Restricciones de uso**, marca **Solo primera compra** y guarda. Desmárcala y guarda para volver a usar únicamente las reglas nativas.
+4. Si decides habilitar `BIENVENIDA10`, comprueba que su tipo sea **Descuento porcentual**, su importe sea **10** y el **Límite de uso por usuario** sea **1**. El plugin no crea, publica ni modifica ese cupón automáticamente. La caducidad, los productos y los demás límites siguen configurándose en WooCommerce.
+
+### Qué cuenta como primera compra
+
+| Estado de un pedido anterior | Efecto |
+| --- | --- |
+| Procesando o completado | Impide usar un cupón de primera compra. |
+| En espera | Impide usarlo mientras el pedido espera confirmación o pago. |
+| Reembolsado | Impide usarlo. La compra anterior conserva su efecto aunque se haya devuelto el importe. |
+| Pendiente de pago con reserva del plugin | Bloquea otro pedido de primera compra mientras siga pendiente. Reintentar el mismo pedido no se bloquea por su propia reserva. |
+| Pendiente de pago sin reserva, borrador, fallido o cancelado | No impide usarlo. |
+
+La validación busca el ID del cliente y el correo de facturación del pedido. Cualquiera de los dos puede encontrar una compra anterior. Si el mismo correo se usó como invitado, se tiene en cuenta aunque la compra no esté asociada a una cuenta. Un invitado puede aplicar provisionalmente el cupón antes de proporcionar un correo. La decisión final se toma antes de enviar el pedido a la pasarela, también si el pedido no requiere pago. El plugin no puede identificar a una persona que usa otra cuenta y otro correo.
+
+La reserva evita dos pedidos de primera compra simultáneos para una identidad compartida, incluso si usan dos cupones distintos. Si se abandona un pedido pendiente con reserva, cancélalo en WooCommerce cuando corresponda para liberar el descuento. El ciclo de estados de WooCommerce determina la vigencia de la reserva. Se usan las API de pedidos y metadatos de WooCommerce, con su almacenamiento clásico o HPOS. El bloqueo requiere un servidor MySQL o MariaDB que admita `GET_LOCK` y use la misma conexión de base de datos para el bloqueo y las escrituras de esa solicitud. Comprueba esta condición si tu alojamiento separa lecturas y escrituras. Si el bloqueo no está disponible, el intento con descuento pide volver a intentarlo.
+
+### Comprobarlo en local
+
+Usa datos ficticios y una pasarela de prueba, como transferencia bancaria. Repite la comprobación con el carrito y el checkout por bloques y con las páginas clásicas que contienen `[woocommerce_cart]` y `[woocommerce_checkout]`.
+
+1. Con un cupón de prueba marcado, finaliza una compra como invitado nuevo y otra con una cuenta nueva. Usa correos distintos para las dos.
+2. Intenta usar el cupón con el correo de un pedido previo procesando, completado, en espera o reembolsado. Repite con una cuenta que compró antes como invitado con ese mismo correo. Si la restricción del plugin bloquea la compra, debe aparecer **Este cupón es exclusivo para clientes que realizan su primera compra.**
+3. Usa correos de prueba distintos con pedidos fallidos, cancelados y pendientes sin reserva. La restricción debe permitirlos. Para comprobar un pendiente con reserva, inicia un pago de prueba que deje pendiente un pedido con el cupón y prueba con el mismo correo desde otro carrito. Cancela el pendiente y vuelve a comprobar.
+4. En dos sesiones independientes, aplica sendos cupones de primera compra antes de escribir el mismo correo de facturación. Envía los dos pedidos a la vez. Solo uno debe pasar con descuento. Usar códigos distintos permite probar el bloqueo del plugin sin que el límite nativo del mismo código intercepte el intento.
+5. Comprueba que se siguen aplicando los límites nativos con un cupón de un uso por usuario. Luego usa un cupón normal con un comprador recurrente y verifica que sus reglas funcionan como siempre. Las reglas nativas pueden mostrar su propio mensaje si bloquean el cupón antes que este plugin.
+
+Para repetir una prueba de cliente nuevo, usa otra identidad ficticia. Los pedidos de prueba previos cuentan con las mismas reglas que los demás pedidos de esa instalación.
