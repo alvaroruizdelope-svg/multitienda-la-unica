@@ -1,0 +1,108 @@
+.lau-promo-bar, .lau-promo-dialog {
+	--lau-promo-green: #087b20;
+	--lau-promo-navy: #080b60;
+	--lau-promo-mint: #e4f8e9;
+	--lau-promo-line: #dadee8;
+}
+.lau-promo-bar {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: .25rem .55rem;
+	padding: .35rem .65rem;
+	background: var(--lau-promo-green);
+	color: #fff;
+	font-size: .9rem;
+	line-height: 1.35;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+.lau-promo-bar svg { flex: 0 0 auto; }
+.lau-promo-copy {
+	min-height: 1.85rem;
+	border: 1px solid currentColor;
+	border-radius: .35rem;
+	padding: .15rem .5rem;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+.lau-promo-copy[hidden], .lau-promo-copy-status:empty { display: none; }
+.lau-promo-copy:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.lau-promo-dialog {
+	box-sizing: border-box;
+	width: min(42rem, calc(100% - 1.5rem));
+	max-height: calc(100% - 1.5rem);
+	max-height: calc(100dvh - 1.5rem);
+	overflow: auto;
+	margin: auto;
+	padding: clamp(.85rem, 3vw, 1.5rem);
+	background: #fff;
+	color: var(--lau-promo-navy);
+	border: 1px solid var(--lau-promo-line);
+	border-radius: 1rem;
+	box-shadow: 0 1rem 3rem #080b6040;
+}
+.lau-promo-dialog::backdrop { background: #070a36a8; }
+.lau-promo-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.lau-promo-dialog h2, .lau-promo-dialog h3 { margin: 0; color: inherit; line-height: 1.2; overflow-wrap: anywhere; }
+.lau-promo-dialog h2 { font-size: clamp(1.25rem, 4vw, 1.8rem); }
+.lau-promo-dialog h3 { font-size: 1.2rem; }
+.lau-promo-message { color: #20233c; margin: .35rem 0 0; }
+.lau-promo-dialog button {
+	box-sizing: border-box;
+	min-height: 2.5rem;
+	padding: .3rem .6rem;
+	border: 1px solid var(--lau-promo-line);
+	border-radius: .45rem;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+.lau-promo-dialog .lau-promo-close { min-width: 2.5rem; flex-shrink: 0; font-size: 1.45rem; line-height: 1; }
+.lau-promo-product {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	margin-top: .75rem;
+	padding: .8rem;
+	background: var(--lau-promo-mint);
+	border-radius: .65rem;
+}
+.lau-promo-product img { width: min(36%, 10rem); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: .45rem; background: #fff; }
+.lau-promo-product > div { min-width: 0; }
+.lau-promo-product p { margin: .35rem 0; color: #20233c; overflow-wrap: anywhere; }
+.lau-promo-price { margin-block: .35rem; font-weight: 700; }
+.lau-promo-product-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.5rem;
+	padding: .15rem .7rem;
+	border-radius: .45rem;
+	background: var(--lau-promo-green);
+	color: white;
+	text-decoration: underline;
+	font-weight: 700;
+}
+.lau-promo-product-link:hover, .lau-promo-product-link:focus { color: #fff; background: #055c16; }
+.lau-promo-controls, .lau-promo-indicators { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; justify-content: center; }
+.lau-promo-controls { margin-top: .6rem; }
+.lau-promo-controls button { min-width: 2.5rem; }
+.lau-promo-indicators [aria-current="true"] { background: var(--lau-promo-navy); color: #fff; }
+.lau-promo-dialog .lau-promo-continue { margin-top: .65rem; text-decoration: underline; }
+.lau-promo-dialog :focus-visible { outline: 3px solid #2454c6; outline-offset: 2px; }
+.lau-promo-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.lau-promo-admin section { max-width: 63rem; background: #fff; padding: 1rem 1.25rem; margin-block: 1rem; border: 1px solid #dcdcde; border-radius: .5rem; }
+.lau-promo-admin section h2 { margin-top: 0; }
+.lau-promo-admin [data-lau-chosen] li, .lau-promo-admin [data-lau-results] li { margin-block: .35rem; }
+.lau-promo-admin [data-lau-chosen] button { margin-inline-start: .2rem; }
+@media (max-width: 34rem) {
+	.lau-promo-product { flex-direction: column; align-items: stretch; gap: .55rem; }
+	.lau-promo-product img { width: min(100%, 8rem); align-self: center; }
+}

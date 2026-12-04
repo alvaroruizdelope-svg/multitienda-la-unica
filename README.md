@@ -92,3 +92,37 @@ Usa datos ficticios y una pasarela de prueba, como transferencia bancaria. Repit
 5. Comprueba que se siguen aplicando los límites nativos con un cupón de un uso por usuario. Luego usa un cupón normal con un comprador recurrente y verifica que sus reglas funcionan como siempre. Las reglas nativas pueden mostrar su propio mensaje si bloquean el cupón antes que este plugin.
 
 Para repetir una prueba de cliente nuevo, usa otra identidad ficticia. Los pedidos de prueba previos cuentan con las mismas reglas que los demás pedidos de esa instalación.
+
+## Fase 10 · Gestión de promociones
+
+**La Única — Gestión de promociones** añade dos campañas independientes. Ambas vienen desactivadas. No cambia el tema, los pedidos, las condiciones de `BIENVENIDA10`, los métodos de pago ni la configuración de impuestos.
+
+### Instalar y activar
+
+1. En WordPress local, comprueba que **WooCommerce** y **La Única — Cupones de primera compra** están activos. Si falta el segundo, instálalo desde `dist/la-unica-primera-compra.zip`. La ventana de productos funciona aunque el plugin de cupones esté desactivado.
+2. En **Plugins → Añadir plugin → Subir plugin**, instala `dist/la-unica-promociones.zip` y actívalo.
+3. Entra en **WooCommerce → Promociones La Única** con una cuenta de administrador o gestor de tienda. Los usuarios con el permiso `manage_woocommerce` pueden gestionar este apartado.
+4. Si el tema de La Única ya está instalado, esta actualización no requiere sustituir archivos en `wp-content/themes`. El código fuente del plugin está en `plugins/la-unica-promociones/`. El instalador coloca el plugin en `wp-content/plugins/la-unica-promociones/`.
+
+### Configurar la barra de bienvenida
+
+Selecciona `BIENVENIDA10` u otro cupón existente y escribe el mensaje. Usa **`{descuento}`** y **`{codigo}`** para insertar el importe y el código actuales. Si falta una de las variables, se añade al final del mensaje. Guarda para revisar la vista previa y activa la barra cuando quieras publicarla.
+
+Conserva **Solo primera compra** marcado en el cupón para que WooCommerce rechace el canje de clientes recurrentes. La barra se oculta para cuentas identificadas con historial, cuando la campaña está fuera de fecha y cuando el cupón no está publicado, ha caducado o agotó sus usos globales. También se oculta al desactivar los cupones en los ajustes de WooCommerce. Una visita anónima puede ver la oferta aunque WooCommerce todavía no pueda verificar su elegibilidad.
+
+### Configurar la ventana de productos
+
+1. Escribe el título y, si quieres, un mensaje. El nombre, la foto disponible, la descripción, el enlace y el precio con impuestos calculados por WooCommerce se obtienen del catálogo.
+2. Elige productos manuales, nuevos de los últimos 30 días, de Colombia, de España, en oferta o destacados. Las campañas por país usan el atributo **Origen** (`pa_origen`) y sus términos `colombia` y `espana`.
+3. Para una selección manual, busca por nombre o SKU, añade los productos y reordénalos con las flechas. Con **Orden de selección** se respeta esa lista. También puedes ordenar por fecha, nombre o precio y mostrar entre 1 y 8 productos.
+4. Elige la espera en segundos. El valor inicial es 5. Guarda y abre la vista previa para comprobar la selección. Activa la ventana cuando la campaña esté lista.
+
+La ventana aparece en la portada, el catálogo y las fichas, como máximo una vez por sesión del navegador. Se puede cerrar con Escape, el botón de cierre o **Continuar comprando**. Los productos agotados, eliminados, ocultos, protegidos o sin publicar se descartan. Si ninguno es válido, la ventana no aparece. Tampoco aparece en el carrito, la compra, Mi cuenta ni la administración, salvo al abrir su vista previa.
+
+### Programar y verificar en XAMPP
+
+El inicio es inclusivo y el fin es exclusivo. Las horas usan la zona configurada en **Ajustes → Generales**. Si dejas una fecha vacía, ese extremo queda abierto. Desmarca la promoción y guarda para retirarla manualmente. Las vistas previas muestran la configuración guardada aunque la promoción se encuentre desactivada o fuera de fecha.
+
+Para comprobar una campaña, usa una ventana privada nueva. Revisa la barra con el cupón activo, cambia su porcentaje o código en un cupón de prueba y recarga. Compara una cuenta sin pedidos con otra que tenga un pedido válido. Para la ventana, prueba primero con un producto y luego con varios. Revisa los enlaces, el teclado y el cierre. Navega a otra página de la tienda para confirmar que no se repite en la misma sesión. Comprueba también el carrito y la pantalla de compra.
+
+Mientras alguna campaña está activada, las páginas de catálogo donde puede mostrarse se sirven sin caché de página completa para mantener al día la elegibilidad, el precio y las fechas. Si instalas una caché que responde antes de que se ejecute WordPress, excluye esas páginas de la caché y purga las copias anteriores al activar una campaña. Las imágenes y demás recursos estáticos pueden seguir en caché.
