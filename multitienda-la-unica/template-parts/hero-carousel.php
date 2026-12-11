@@ -43,7 +43,7 @@ $minimum = function_exists( 'LaUnica\ReglasPedido\minimum' ) ? LaUnica\ReglasPed
 							) ) ), ENT_QUOTES, 'UTF-8' )
 							: '25 €';
 						/* translators: %s: minimum amount. */
-						echo esc_html( sprintf( __( 'Pedidos desde %s (IVA incluido).', 'multitienda-la-unica' ), $amount ) );
+						echo esc_html( sprintf( __( 'Pedidos desde %s.', 'multitienda-la-unica' ), $amount ) );
 					?></strong></p>
 				<?php endif; ?>
 				<?php if ( function_exists( 'WC' ) ) : ?>

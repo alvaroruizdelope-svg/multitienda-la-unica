@@ -1,0 +1,855 @@
+[
+  {
+    "sku": "LUNICA-REAL-G-CHOCLITOS",
+    "name": "Choclitos",
+    "categories": [
+      "Aperitivos"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-003",
+        "row": 3,
+        "name": "Choclitos grandes",
+        "description": "",
+        "price": "5.40",
+        "photo": "03.jpg",
+        "source_photo": "03-choclitos-grandes.png",
+        "sha256": "60be270601255c38367fb2e46c6304f2a69293fe4b0c4689b9745e28678f86d5"
+      },
+      {
+        "sku": "LUNICA-REAL-004",
+        "row": 4,
+        "name": "Choclitos pequeños",
+        "description": "",
+        "price": "1.30",
+        "photo": "04.jpg",
+        "source_photo": "04-choclitos-pequenos.png",
+        "sha256": "16a10a3a867d79fa82298c708768522eaa19df0d29dd7f08459a6a05c22096f4"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-RIZADAS",
+    "name": "Rizadas",
+    "categories": [
+      "Aperitivos",
+      "Patatas fritas"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-005",
+        "row": 5,
+        "name": "Rizadas limón",
+        "description": "",
+        "price": "3.90",
+        "photo": "05.jpg",
+        "source_photo": "05-rizadas-limon.png",
+        "sha256": "39803ebfdc0b0259be8bc1a76b8d8f40eefbe65b9e4b2eeaa94abceff0362455"
+      },
+      {
+        "sku": "LUNICA-REAL-006",
+        "row": 6,
+        "name": "Rizadas pollo",
+        "description": "",
+        "price": "3.90",
+        "photo": "06.jpg",
+        "source_photo": "06-rizadas-pollo.png",
+        "sha256": "9b51c93878c7016a6712eeed673a03abcf561668138448ebdc31f81140b86b06"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-MARGARITA",
+    "name": "Margarita",
+    "categories": [
+      "Aperitivos",
+      "Patatas fritas"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-007",
+        "row": 7,
+        "name": "Margarita de limon ",
+        "description": "",
+        "price": "5.90",
+        "photo": "07.jpg",
+        "source_photo": "07-margarita-de-limon.png",
+        "sha256": "68fd7c8737154bf0e282b7380d4ca42cedda76707babba248baf2878a71460ad"
+      },
+      {
+        "sku": "LUNICA-REAL-008",
+        "row": 8,
+        "name": "Margaritas de pollo ",
+        "description": "",
+        "price": "5.90",
+        "photo": "08.jpg",
+        "source_photo": "08-margaritas-de-pollo.png",
+        "sha256": "2444c669f3efe1d803d82276736ae640501cc7b0f0984f0e47e08bd6a1326254"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-009",
+    "name": "Cheesetris pequeños",
+    "categories": [
+      "Aperitivos"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-009",
+        "row": 9,
+        "name": "Cheesetris pequeños",
+        "description": "",
+        "price": "1.20",
+        "photo": "09.jpg",
+        "source_photo": "09-cheesetris-pequenos.png",
+        "sha256": "e13817018dc05138411634a95d025c26cfea3dfccbaa7e1191599abe5ca89006"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-010",
+    "name": "Besitos",
+    "categories": [
+      "Aperitivos"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-010",
+        "row": 10,
+        "name": "Besitos",
+        "description": "",
+        "price": "1.90",
+        "photo": "10.jpg",
+        "source_photo": "10-besitos.png",
+        "sha256": "b22512e5c346acb7f5f14c3ebf0486df13ee3a6fb84aa4ad72aa4a39d808b44f"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-011",
+    "name": "Rosquillas caleñas",
+    "categories": [
+      "Aperitivos"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-011",
+        "row": 11,
+        "name": "Rosquillas caleñas",
+        "description": "",
+        "price": "1.90",
+        "photo": "11.jpg",
+        "source_photo": "11-rosquillas-calenas.png",
+        "sha256": "366dfaab4198ccb538434eabbf2ca41b9a3000ff09dc092d6870cdff2a8d5cdc"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-012",
+    "name": "Rosquillas largas",
+    "categories": [
+      "Aperitivos"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-012",
+        "row": 12,
+        "name": "Rosquillas largas",
+        "description": "",
+        "price": "3.80",
+        "photo": "12.jpg",
+        "source_photo": "12-rosquillas-largas.png",
+        "sha256": "b50c2802c9aadae18f2ce5365329667a50fde0f2105425379ce6c9ae480d999e"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-DE-TODITO",
+    "name": "De todito pequeño",
+    "categories": [
+      "Aperitivos"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-013",
+        "row": 13,
+        "name": "De todito pequeño - Mix",
+        "description": "",
+        "price": "2.00",
+        "photo": "13.jpg",
+        "source_photo": "13-de-todito-pequeno-mix.png",
+        "sha256": "f461ff4502a3c8c0c0a13fbd2b548b667dc21bf84b6ed1a7f12e663aa77d8db2"
+      },
+      {
+        "sku": "LUNICA-REAL-045",
+        "row": 45,
+        "name": "De todito pequeño - BBQ",
+        "description": "",
+        "price": "2.00",
+        "photo": "45.jpg",
+        "source_photo": "45-de-todito-pequeno-bbq.png",
+        "sha256": "cf4a951468741ae78b10f3865d0048433b32379a6d371494b988528df2e2d706"
+      },
+      {
+        "sku": "LUNICA-REAL-046",
+        "row": 46,
+        "name": "De todito pequeño - Limón",
+        "description": "",
+        "price": "2.00",
+        "photo": "46.jpg",
+        "source_photo": "46-de-todito-pequeno-limon.png",
+        "sha256": "fcf6b110f71782f5dd90b38f86c3445a5522e8594746566b742fc4569f43f7d7"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-FESTIVAL",
+    "name": "Galletas festival",
+    "categories": [
+      "Alimentación",
+      "Galletas y tostados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-014",
+        "row": 14,
+        "name": "Galletas festival - Vainilla",
+        "description": "",
+        "price": "3.50",
+        "photo": "14.jpg",
+        "source_photo": "14-galletas-festival-vainilla.png",
+        "sha256": "2deb69b749ebc04e499ce76c09a9ddfa38d3ff2bf255936a64f9a27f45479ade"
+      },
+      {
+        "sku": "LUNICA-REAL-047",
+        "row": 47,
+        "name": "Galletas festival - Chocolate",
+        "description": "",
+        "price": "3.50",
+        "photo": "47.jpg",
+        "source_photo": "47-galletas-festival-chocolate.png",
+        "sha256": "9eda40c5ad6f80c10edd1f818c43f84b468f145c3dc515dffa8926a0c581e704"
+      },
+      {
+        "sku": "LUNICA-REAL-048",
+        "row": 48,
+        "name": "Galletas festival - Coco",
+        "description": "",
+        "price": "3.50",
+        "photo": "48.jpg",
+        "source_photo": "48-galletas-festival-coco.png",
+        "sha256": "e564caf97fea4e12aabebdf9ced101a0f47e11849196e205a0de677f0162c3e3"
+      },
+      {
+        "sku": "LUNICA-REAL-049",
+        "row": 49,
+        "name": "Galletas festival - Fresa",
+        "description": "",
+        "price": "3.50",
+        "photo": "49.jpg",
+        "source_photo": "49-galletas-festival-fresa.png",
+        "sha256": "d1ca9034df41b263314c242ee6456179fd9a72c8035cc548c08b2f6e0473a516"
+      },
+      {
+        "sku": "LUNICA-REAL-050",
+        "row": 50,
+        "name": "Galletas festival - Limón",
+        "description": "",
+        "price": "3.50",
+        "photo": "50.jpg",
+        "source_photo": "50-galletas-festival-limon.png",
+        "sha256": "9fab5be7e9c4c878cd11a94a34490b04a585177e7b42a36d4910e20410666005"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-POSTOBON",
+    "name": "Postobon",
+    "categories": [
+      "Bebidas",
+      "Refrescos"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-015",
+        "row": 15,
+        "name": "Postobon grande - Colombiana",
+        "description": "",
+        "price": "3.80",
+        "photo": "15.jpg",
+        "source_photo": "15-postobon-grande-colombiana.png",
+        "sha256": "c3a9f9ec92e853ec51a99af7a9c58d38232f9502bd75338e795b00b5d2cd2210"
+      },
+      {
+        "sku": "LUNICA-REAL-016",
+        "row": 16,
+        "name": "Postobon pequeño - Manzana",
+        "description": "",
+        "price": "1.70",
+        "photo": "16.jpg",
+        "source_photo": "16-postobon-pequeno-manzana.png",
+        "sha256": "1519748e3420f6177dab6ba69de8835e495e1d50f0a406c424560a482f637b0d"
+      },
+      {
+        "sku": "LUNICA-REAL-051",
+        "row": 51,
+        "name": "Postobon grande - Uva",
+        "description": "",
+        "price": "3.80",
+        "photo": "51.jpg",
+        "source_photo": "51-postobon-grande-uva.png",
+        "sha256": "b877ab91b9dd66f5b1ca9937fdf15c17197322e2ff132cea306c7ae60fa7348a"
+      },
+      {
+        "sku": "LUNICA-REAL-052",
+        "row": 52,
+        "name": "Postobon grande - Manzana",
+        "description": "",
+        "price": "3.80",
+        "photo": "52.jpg",
+        "source_photo": "52-postobon-grande-manzana.png",
+        "sha256": "38774697768e58284c74abcae63da8bca49627f79eac9d385c5c54c1a574563c"
+      },
+      {
+        "sku": "LUNICA-REAL-053",
+        "row": 53,
+        "name": "Postobon pequeño - Uva",
+        "description": "",
+        "price": "1.70",
+        "photo": "53.jpg",
+        "source_photo": "53-postobon-pequeno-uva.png",
+        "sha256": "c451bd3a75cc41eedf8775f278031b383ac7d02b66ff7e94afdf2a2aef9fd0fa"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-HITS",
+    "name": "Hits",
+    "categories": [
+      "Bebidas",
+      "Bebidas de fruta"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-017",
+        "row": 17,
+        "name": "Hits pequeño mango",
+        "description": "",
+        "price": "1.20",
+        "photo": "17.jpg",
+        "source_photo": "17-hits-pequeno-mango.png",
+        "sha256": "ed08d26a20e70cdb2af583e585d1cb087c0988609d17af02160ea15f32454f5b"
+      },
+      {
+        "sku": "LUNICA-REAL-018",
+        "row": 18,
+        "name": "Hits pequeño lulo",
+        "description": "",
+        "price": "",
+        "photo": "18.jpg",
+        "source_photo": "18-hits-pequeno-lulo.png",
+        "sha256": "9fb4ab828066e04ea068bf9fc23ab9e7ca6d1b7715d77512f6d96f1dddb38401"
+      },
+      {
+        "sku": "LUNICA-REAL-019",
+        "row": 19,
+        "name": "Hit lulo grande",
+        "description": "",
+        "price": "2.40",
+        "photo": "19.jpg",
+        "source_photo": "19-hit-lulo-grande.png",
+        "sha256": "b81bd5270e8c7a4927fdae2c56a24fd9f04569c2bb1fc3da0106755358388e36"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-PONY-MALTA",
+    "name": "Pony malta",
+    "categories": [
+      "Bebidas",
+      "Malta"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-020",
+        "row": 20,
+        "name": "Pony malta lata",
+        "description": "",
+        "price": "1.80",
+        "photo": "20.jpg",
+        "source_photo": "20-pony-malta-lata.png",
+        "sha256": "8a83f7f808db4f027c343b87f8769427ab58d12c361109712f8fb3970374ac79"
+      },
+      {
+        "sku": "LUNICA-REAL-021",
+        "row": 21,
+        "name": "Pony malta botella",
+        "description": "",
+        "price": "1.90",
+        "photo": "21.jpg",
+        "source_photo": "21-pony-malta-botella.png",
+        "sha256": "85a3c35675a725fc47e83c2464785883b168a9b3a1e56107c951c202b879dd76"
+      },
+      {
+        "sku": "LUNICA-REAL-022",
+        "row": 22,
+        "name": "Pony malta litro",
+        "description": "",
+        "price": "4.50",
+        "photo": "22.jpg",
+        "source_photo": "22-pony-malta-litro.png",
+        "sha256": "bd53683a0749c973d53711720793ac8c19df7bd22ada3d6fd62c0b2cf00bfff0"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-AMOR",
+    "name": "Galletas amor",
+    "categories": [
+      "Alimentación",
+      "Galletas y tostados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-023",
+        "row": 23,
+        "name": "Galletas amor - Vainilla",
+        "description": "",
+        "price": "1.90",
+        "photo": "23.jpg",
+        "source_photo": "23-galletas-amor-vainilla.png",
+        "sha256": "4f2db96888624e4f6660f9195de8f1852731b2308d82c5c6a7f83a2d6f4eeb1c"
+      },
+      {
+        "sku": "LUNICA-REAL-054",
+        "row": 54,
+        "name": "Galletas amor - Limón",
+        "description": "",
+        "price": "1.90",
+        "photo": "54.jpg",
+        "source_photo": "54-galletas-amor-limon.png",
+        "sha256": "9ab33fca5c7b57c343c3fff7c09a2b486f7961cda842a618c696b58f5017e9a0"
+      },
+      {
+        "sku": "LUNICA-REAL-055",
+        "row": 55,
+        "name": "Galletas amor - Fresa",
+        "description": "",
+        "price": "1.90",
+        "photo": "55.jpg",
+        "source_photo": "55-galletas-amor-fresa.png",
+        "sha256": "e7dae0448e08959cf832be3ee3e23f5e9c4844e64bafd4ed58bd41cb8364f137"
+      },
+      {
+        "sku": "LUNICA-REAL-056",
+        "row": 56,
+        "name": "Galletas amor - Chocolate",
+        "description": "",
+        "price": "1.90",
+        "photo": "56.jpg",
+        "source_photo": "56-galletas-amor-chocolate.png",
+        "sha256": "18b6f50592a87d7c3022ca660abfa1ed1be4876a383be2071d53b99bcd4c329e"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-024",
+    "name": "Ducales",
+    "categories": [
+      "Alimentación",
+      "Galletas y tostados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-024",
+        "row": 24,
+        "name": "Ducales",
+        "description": "",
+        "price": "2.50",
+        "photo": "24.jpg",
+        "source_photo": "24-ducales.png",
+        "sha256": "4083deb33f0341ac7690cb446189f0f254fe8fb645f3cc5daa7c4d592d48cab9"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-025",
+    "name": "Saltin Noel",
+    "categories": [
+      "Alimentación",
+      "Galletas y tostados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-025",
+        "row": 25,
+        "name": "Saltin Noel",
+        "description": "",
+        "price": "2.30",
+        "photo": "25.jpg",
+        "source_photo": "25-saltin-noel.png",
+        "sha256": "b44c3ad80f9889c8076cc0d443d5ac0cb77a6b2ddd179583442dcdc9e20aa61b"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-026",
+    "name": "Tostados",
+    "categories": [
+      "Alimentación",
+      "Galletas y tostados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-026",
+        "row": 26,
+        "name": "Tostados",
+        "description": "",
+        "price": "2.20",
+        "photo": "26.jpg",
+        "source_photo": "26-tostados.png",
+        "sha256": "176414c5f02a31a64fdfddc98b75335ff407ee773670fdfdfb59fc3c1bdbe956"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-TORTOLINES",
+    "name": "Tortolines",
+    "categories": [
+      "Aperitivos"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-027",
+        "row": 27,
+        "name": "Tortolines - Limón",
+        "description": "",
+        "price": "1.80",
+        "photo": "27.jpg",
+        "source_photo": "27-tortolines-limon.png",
+        "sha256": "b5395152a775d5388a7d643c10b17279bfc46169966d5edd3eb8b8bfd35026e1"
+      },
+      {
+        "sku": "LUNICA-REAL-057",
+        "row": 57,
+        "name": "Tortolines - Dulces",
+        "description": "",
+        "price": "1.80",
+        "photo": "57.jpg",
+        "source_photo": "57-tortolines-dulces.png",
+        "sha256": "d884fa4e367d1497af2fe5444dea08eab0c5b69e96665c4194afd1e0b34ba196"
+      },
+      {
+        "sku": "LUNICA-REAL-058",
+        "row": 58,
+        "name": "Tortolines - Picantes",
+        "description": "",
+        "price": "1.80",
+        "photo": "58.jpg",
+        "source_photo": "58-tortolines-picantes.png",
+        "sha256": "7c7d6671f61339c109041ca71bf8de78826251569175a7ef5d5bcbda356269b6"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-HARINA-PAN",
+    "name": "Harina pan",
+    "categories": [
+      "Alimentación",
+      "Harinas, almidones y preparados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-028",
+        "row": 28,
+        "name": "Harina pan amarilla",
+        "description": "",
+        "price": "3.00",
+        "photo": "28.jpg",
+        "source_photo": "28-harina-pan-amarilla.png",
+        "sha256": "b207c5b3113a91f9b034e7cb8d3edfe65a91264ea2672890449fb8a7b4f81949"
+      },
+      {
+        "sku": "LUNICA-REAL-029",
+        "row": 29,
+        "name": "Harina pan blanca",
+        "description": "",
+        "price": "2.80",
+        "photo": "29.jpg",
+        "source_photo": "29-harina-pan-blanca.png",
+        "sha256": "29daec292dbefe29f041f2caef1d0829e4aba758984937d3bec7277ea734a53d"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-030",
+    "name": "Harina de cholo",
+    "categories": [
+      "Alimentación",
+      "Harinas, almidones y preparados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-030",
+        "row": 30,
+        "name": "Harina de cholo",
+        "description": "",
+        "price": "3.50",
+        "photo": "30.jpg",
+        "source_photo": "30-harina-de-cholo.png",
+        "sha256": "89542fc5f74534b97d016223fc09af00e2c928a8940030930e1acad794be35cf"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-031",
+    "name": "Pandebono",
+    "categories": [
+      "Alimentación",
+      "Harinas, almidones y preparados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-031",
+        "row": 31,
+        "name": "Pandebono",
+        "description": "",
+        "price": "5.90",
+        "photo": "31.jpg",
+        "source_photo": "31-pandebono.png",
+        "sha256": "168e6fd1557fd9434c22f5186c739b15d9fe1337bce666b742d6ba9a921a3eda"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-032",
+    "name": "Buñuelo",
+    "categories": [
+      "Alimentación",
+      "Harinas, almidones y preparados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-032",
+        "row": 32,
+        "name": "Buñuelo",
+        "description": "",
+        "price": "4.90",
+        "photo": "32.jpg",
+        "source_photo": "32-bunuelo.png",
+        "sha256": "a5916d326d958e89b40eaa5bc261ca20bed556521c62253d611932b0ee461ca5"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-ALMIDON-YUCA",
+    "name": "Almidón de yuca",
+    "categories": [
+      "Alimentación",
+      "Harinas, almidones y preparados"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-033",
+        "row": 33,
+        "name": "Almidón de yuca agrio",
+        "description": "",
+        "price": "3.10",
+        "photo": "33.jpg",
+        "source_photo": "33-almidon-de-yuca-agrio.png",
+        "sha256": "643b04aeccea00525b9b91706d572fac963fa5758b01da3d17bb0db7fae4145d"
+      },
+      {
+        "sku": "LUNICA-REAL-034",
+        "row": 34,
+        "name": "Almidón de yuca normal",
+        "description": "",
+        "price": "3.00",
+        "photo": "34.jpg",
+        "source_photo": "34-almidon-de-yuca-normal.png",
+        "sha256": "368eb6378d32eaf209d2f9d9cb7514bff32248f4a7aa1b94ce58197c0d2bef55"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-035",
+    "name": "Panela",
+    "categories": [
+      "Alimentación",
+      "Panela"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-035",
+        "row": 35,
+        "name": "Panela",
+        "description": "",
+        "price": "2.50",
+        "photo": "35.jpg",
+        "source_photo": "35-panela.png",
+        "sha256": "821165265e93f3091b0531a4e4b53ec234d1533ec4e13c03ca36a7051ba7b3db"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-036",
+    "name": "Acondicionador Antifrizz y Fortalecedor de Cebolla y Péptidos Milagros - 450 ml",
+    "categories": [
+      "Cuidado personal",
+      "Cuidado capilar"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-036",
+        "row": 36,
+        "name": "Acondicionador Antifrizz y Fortalecedor de Cebolla y Péptidos Milagros - 450 ml",
+        "description": "Acondicionador nutritivo diseñado para desenredar al instante, controlar el encrespamiento y fortalecer la fibra capilar sin apelmazar. Ideal para complementar la rutina de crecimiento en cabellos débiles, estancados o con frizz.\n\n🧪 Con extracto de cebolla roja y péptidos fortalecedores\n✨ Control extremo del frizz, suavidad y brillo natural\n💧 Hidrata y sella la cutícula para evitar el quiebre al peinar\n🌿 Fórmula libre de sal y parabenos\n\nModo de uso: Tras lavar con el Shampoo de Cebolla, aplicar de medios a puntas sobre el cabello húmedo, dejar actuar de 3 a 5 minutos y enjuagar con abundante agua.",
+        "price": "29.99",
+        "photo": "36.jpg",
+        "source_photo": "36-acondicionador-antifrizz-y-fortalecedor-de-cebolla-y-peptidos-milagros-450-ml.png",
+        "sha256": "152cddd60912ea134bbd3a513d6f2e051d4b4a84ba9e040a4d03eb68f449877e"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-MILAGROS-BIO",
+    "name": "Tratamiento Bio-Repolarizador Capilar Milagros",
+    "categories": [
+      "Cuidado personal",
+      "Cuidado capilar"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-037",
+        "row": 37,
+        "name": "Tratamiento Bio-Repolarizador Capilar Milagros - 450 ml",
+        "description": "Tratamiento de reparación intensiva que hidrata, nutre y devuelve la elasticidad y vitalidad desde la primera aplicación. Ideal para cabellos muy dañados y estancados por decoloración o uso continuo de herramientas de calor.\n\n🧪 Con keratina, aceite de argán, pulpa de coco, pro-vitamina B5, vitamina E y extractos 100 % naturales\n🛡️ Crea una capa protectora con filtro UV frente al daño térmico y ambiental\n✨ Aporta suavidad extrema, brillo y manejabilidad sin apelmazar\n🌿 Libre de sal y dermatológicamente probado\n\nModo de uso: Aplicar sobre el cabello seco y dejar actuar de 30 a 40 minutos (puedes usar gorro térmico para activarlo con calor). Retirar con abundante agua y lavar con el Shampoo Biorepolarizador.",
+        "price": "29.99",
+        "photo": "37.jpg",
+        "source_photo": "37-tratamiento-bio-repolarizador-capilar-milagros-450-ml.png",
+        "sha256": "ea3f23152f08036a11d86163f8120c379ca1a8976bdd2aec2f4c46185f50f442"
+      },
+      {
+        "sku": "LUNICA-REAL-040",
+        "row": 40,
+        "name": "Doypack Bio Repolarizador Capilar Milagros - 100 g",
+        "description": "Presentación práctica tipo sobre (100 g) ideal para probar el tratamiento o llevar de viaje. Hidrata, nutre y repara intensamente desde la primera aplicación, devolviendo la suavidad y elasticidad a cabellos muy dañados o estancados por decoloración y calor.\n\n🧪 Con keratina, aceite de argán, pulpa de coco, pro-vitamina B5, vitamina E y extractos 100 % naturales\n🛡️ Crea una capa protectora con filtro UV frente al daño térmico y ambiental\n✨ Aporta sedosidad, brillo y manejabilidad sin apelmazar\n🌿 Libre de sal y dermatológicamente probado\n\nModo de uso: Aplicar sobre el cabello seco y dejar actuar de 30 a 40 minutos (puedes usar gorro térmico para activarlo con calor). Retirar con abundante agua y lavar con el Shampoo Biorepolarizador.",
+        "price": "8.00",
+        "photo": "40.jpg",
+        "source_photo": "40-doypack-bio-repolarizador-capilar-milagros-100-g.png",
+        "sha256": "235d0dcbe82560c59dd54da3b75095e613f7be037594656be530015865f34de2"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-038",
+    "name": "Shampoo Bio-repolarizador - 450ml",
+    "categories": [
+      "Cuidado personal",
+      "Cuidado capilar"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-038",
+        "row": 38,
+        "name": "Shampoo Bio-repolarizador - 450ml",
+        "description": "Limpieza reparadora que revive y fortalece la fibra capilar desde la raíz hasta las puntas. Ideal para cabellos maltratados por tintes, decoloración, herramientas de calor, secos, sin brillo o con crecimiento estancado.\n\n🧪 Con keratina hidrolizada, aminoácidos, aceite de argán, coco, cafeína, pro-vitamina B5 y microalgas\n🛡️ Repara el daño químico/térmico y ofrece blindaje térmico y UV\n🌱 Estimula el crecimiento y reduce la caída por quiebre\n🌿 Libre de sal, sin colorantes y no testeado en animales\n\nModo de uso: Aplicar sobre el cabello mojado, masajear hasta formar espuma cremosa y dejar actuar mínimo 5 minutos antes de enjuagar. Complementar con el Tratamiento Bio-repolarizador para sellar el efecto.",
+        "price": "29.99",
+        "photo": "38.jpg",
+        "source_photo": "38-shampoo-bio-repolarizador-450ml.png",
+        "sha256": "c1318fba0f6ed3186c7201f6bfd90b7064933b5018f764d62ac20873e67d9aa1"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-039",
+    "name": "Shampoo Crecimiento con Extracto de Cebolla y Péptidos Milagros - 450 ml",
+    "categories": [
+      "Cuidado personal",
+      "Cuidado capilar"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-039",
+        "row": 39,
+        "name": "Shampoo Crecimiento con Extracto de Cebolla y Péptidos Milagros - 450 ml",
+        "description": "Limpieza profunda y suave que estimula el cuero cabelludo y fortalece la fibra desde la raíz. Ideal para cabello estancado, débil, sin vida, con caída por quiebre o con frizz que busca crecer más fuerte y con brillo.\n\n🧪 Con extracto de cebolla roja, péptidos fortalecedores, jengibre, cafeína, aceite de argán, hongo reishi y microalga\n🌱 Estimula el crecimiento saludable y reduce hasta un 84,9 % la caída por quiebre\n✨ Controla el frizz desde la primera aplicación (hasta un 73 % menos en alta humedad)\n🌿 Libre de sal y parabenos, hipoalergénico y no testeado en animales\n\nModo de uso: Aplicar sobre el cabello y cuero cabelludo húmedos, masajear con las yemas de los dedos en la raíz y dejar actuar de 5 a 10 minutos antes de enjuagar. Apto para uso diario. Complementar con el Acondicionador Antifrizz y Fortalecedor de Cebolla y Péptidos.",
+        "price": "29.99",
+        "photo": "39.jpg",
+        "source_photo": "39-shampoo-crecimiento-con-extracto-de-cebolla-y-peptidos-milagros-450-ml.png",
+        "sha256": "2f79f459d01570d1106496c65460ce034c822beeaf26e811f656a3e2b4ce95d1"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-G-MILAGRO-HERBAL",
+    "name": "Acondicionador Milagro Herbal",
+    "categories": [
+      "Cuidado personal",
+      "Cuidado capilar"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-041",
+        "row": 41,
+        "name": "Doypack Acondicionador Milagro Herbal - 100 g",
+        "description": "Presentación práctica ideal para probar la fórmula o llevar de viaje. Hidrata y desenreda profundamente, fortaleciendo la fibra capilar para reducir la caída por quiebre en cabellos dañados, porosos o resecos.\n\n🌿 Con extracto de romero, extracto de arroz, aminoácidos y extractos 100 % naturales\n✨ Facilita el desenredo hasta 16 veces en húmedo y 9 veces en seco\n🌱 Controla el frizz, repara y aporta suavidad y brillo desde el primer uso\n💧 Formato práctico tipo sobre (100 g) para uso en cada lavado\n\nModo de uso: Después de lavar con shampoo, aplicar de medios a puntas sobre el cabello húmedo, dejar actuar de 3 a 5 minutos y enjuagar con abundante agua. (No usar en niños menores de 3 años).",
+        "price": "8.00",
+        "photo": "41.jpg",
+        "source_photo": "41-doypack-acondicionador-milagro-herbal-100-g.png",
+        "sha256": "ecc4cc94a45f2638b9a0e07cfadbdb83fb65a2ac287a36af3593da0ba43e3490"
+      },
+      {
+        "sku": "LUNICA-REAL-043",
+        "row": 43,
+        "name": "Acondicionador Milagro Herbal - 450 ml",
+        "description": "Acondicionador reparador que desenreda al instante, fortalece la fibra capilar y ayuda a prevenir la caída por quiebre. Ideal para cabellos dañados por decoloraciones, keratinas, tintes, procesos químicos, porosidad o resequedad extrema.\n\n🌿 Con extracto de romero, extracto de arroz, aminoácidos y extractos 100 % naturales\n✨ Facilita el desenredo, controla el frizz y deja el cabello suave, sedoso y con brillo\n🌱 Fortalece y repara cabellos con crecimiento lento sin irritar\n💧 Dermatológicamente probado, hipoalergénico y apto para todo tipo de cabello\n\nModo de uso: Después de lavar con shampoo, aplicar de medios a puntas sobre el cabello húmedo, dejar actuar de 3 a 5 minutos y enjuagar con abundante agua. Usar en cada lavado.",
+        "price": "29.99",
+        "photo": "43.jpg",
+        "source_photo": "43-acondicionador-milagro-herbal-450-ml.png",
+        "sha256": "a61b948fcd7649db90bee826e82926bd3acd3153b67b6536ab175dc61b022209"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-042",
+    "name": "Mascarilla Professional Reparación Intensiva Milagros - 450 ml",
+    "categories": [
+      "Cuidado personal",
+      "Cuidado capilar"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-042",
+        "row": 42,
+        "name": "Mascarilla Professional Reparación Intensiva Milagros - 450 ml",
+        "description": "Tratamiento reconstructor de alto impacto que repara los enlaces internos de la fibra capilar desde el primer uso. Ideal para cabellos altamente dañados y procesados por decoloración, tintes, alisados o herramientas de calor.\n\n🧪 Con 11 aminoácidos, péptidos de avena, keratina hidrolizada, aceite de coco, D-pantenol y extracto de romero\n🛡️ Reconstruye la estructura interna y reduce la caída por quiebre desde la primera aplicación\n✨ Sella la cutícula para devolver el brillo intenso, la sedosidad y controlar el frizz\n🕒 Doble uso: mascarilla semanal o reemplazo del acondicionador en cabello muy maltratado\n\nModo de uso: Aplicar de medios a puntas sobre el cabello húmedo, dejar actuar de 15 a 25 minutos (1 o 2 veces por semana) y enjuagar con abundante agua. Si el cabello está muy dañado, úsala en reemplazo del acondicionador dejando actuar de 3 a 5 minutos.",
+        "price": "39.99",
+        "photo": "42.jpg",
+        "source_photo": "42-mascarilla-professional-reparacion-intensiva-milagros-450-ml.png",
+        "sha256": "5af2c72a414107aa9602cd7955b028b9d0563f18b56e6a16ab1b8db2607fb9ca"
+      }
+    ]
+  },
+  {
+    "sku": "LUNICA-REAL-044",
+    "name": "Shampoo Professional Reparación Intensiva Milagros - 300 ml",
+    "categories": [
+      "Cuidado personal",
+      "Cuidado capilar"
+    ],
+    "items": [
+      {
+        "sku": "LUNICA-REAL-044",
+        "row": 44,
+        "name": "Shampoo Professional Reparación Intensiva Milagros - 300 ml",
+        "description": "Limpieza profesional inteligente que restaura las conexiones internas de la fibra capilar desde la primera aplicación. Ideal para cabello extremadamente dañado, decolorado, teñido, con alisados, seco o propenso al quiebre.\n\n🧪 Con péptidos de avena, keratina hidrolizada, cóctel de aminoácidos, romero y extracto de microalgas\n🛡️ Protege el color, reduce la caída por quiebre y controla el frizz\n✨ Aporta brillo intenso, fuerza y suavidad con tecnología biomimética\n🌿 Libre de sal y parabenos, pH balanceado (5.0 - 6.0) y no testeado en animales\n\nModo de uso: Aplicar sobre el cabello húmedo, masajear suavemente cuero cabelludo y medios hasta formar espuma cremosa, dejar actuar de 5 a 10 minutos y enjuagar con abundante agua. Continuar con el Acondicionador Professional Reparación Intensiva.",
+        "price": "29.99",
+        "photo": "44.jpg",
+        "source_photo": "44-shampoo-professional-reparacion-intensiva-milagros-300-ml.png",
+        "sha256": "a5582601aa6f2389d7bfa584685e30f1a21a0640e46e0713ff62889f590890f8"
+      }
+    ]
+  }
+]

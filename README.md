@@ -145,3 +145,37 @@ Mientras alguna campaña está activada, las páginas de catálogo donde puede m
 - **Pago.** Prueba el carrito clásico y por bloques, la transferencia y Stripe, Apple Pay y Google Pay en modo de prueba con dispositivos compatibles. La validación en servidor cubre el checkout clásico, la Store API y el pago de pedidos pendientes.
 
 Las tarifas, transportistas, cupones y credenciales siguen en sus ajustes existentes. Una ampliación futura a Europa puede definir países admitidos mediante el filtro `la_unica_allowed_shipping_countries` y las zonas de WooCommerce aprobadas.
+
+## Importar el catálogo real de Alejandro
+
+### Preparar XAMPP
+
+1. Cierra las ediciones del catálogo y guarda una copia de la base de datos en phpMyAdmin y de `wp-content/uploads`. Conserva también una copia de la carpeta del tema. Las copias quedan en tu equipo.
+2. Descarga el ZIP del proyecto y sustituye la carpeta `C:\xampp\htdocs\wordpress-la-unica\wp-content\themes\multitienda-la-unica` por la carpeta interior del mismo nombre (tema 1.5.2). Inicia Apache y MariaDB y abre el escritorio en `http://localhost/wordpress-la-unica/wp-admin/`.
+3. Sube [La Única – Catálogo real](dist/la-unica-catalogo-real.zip) desde **Plugins → Añadir nuevo → Subir plugin** y actívalo. El plugin incluye los datos revisados del Excel y sus fotografías optimizadas. Mantén activos WooCommerce y los plugins comerciales que ya utilizas.
+
+### Revisar, importar y retirar la demostración
+
+1. Entra como administrador en **WooCommerce → Catálogo real de La Única**. Revisa las filas, los precios originales, las categorías y las miniaturas. La pantalla detecta SKU en conflicto, homónimos y problemas con el paquete antes de importar. Ten a mano la [lista de datos pendientes por referencia](plugins/la-unica-catalogo-real/data/pendientes.csv).
+2. Confirma la copia de seguridad y pulsa **Importar siguiente lote**. Repite hasta que el contador indique **30 de 30**. Cada lote prepara hasta tres fichas. Si se interrumpe, resuelve la incidencia indicada y continúa. Los SKU asignados identifican las referencias de esta entrega y permiten reanudar sin duplicarlas.
+3. En **Productos**, revisa las fichas creadas, todas en **Borrador**. Las 40 variedades se guardan inicialmente desactivadas dentro de sus 14 familias. Cuando verifiques los datos, habilita solo las variedades aprobadas y publica solo las fichas listas. Los importes de origen son euros con IVA incluido. Antes de publicar, confirma con Alejandro los tipos aplicables y revisa cómo introduce y muestra los precios con impuestos tu WooCommerce. El importador guarda las cifras del Excel y conserva los ajustes fiscales y de pago.
+4. Si quieres retirar la demostración, marca su confirmación en una acción independiente. **Retirar la demostración** pasa a borrador solo los productos publicados con los seis SKU de prueba conocidos. Si el catálogo real sigue pendiente de aprobación, la tienda pública puede quedar vacía. Los pedidos históricos, clientes y cupones permanecen en la base de datos.
+5. Si necesitas revertir, usa **Revertir la importación** y revisa el registro. Envía a la papelera los borradores y sus variantes que sigan intactos y repone los productos de demostración que no se hayan editado desde la retirada. Las familias modificadas requieren revisión manual. Las imágenes y categorías se conservan para evitar borrar recursos reutilizados. Si la papelera está desactivada, la reversión se bloquea para evitar borrados definitivos. Para una restauración completa, utiliza la copia de seguridad; antes de restaurar, preserva los pedidos o cambios que se hayan hecho desde entonces.
+
+### Resultado de la revisión del material
+
+| Dato | Resultado |
+| --- | ---: |
+| Referencias del Excel | 56 |
+| Productos simples | 16 |
+| Productos variables | 14 |
+| Variedades | 40 |
+| Fotografías asociadas mediante el CSV del ZIP | 56 |
+| Referencias con descripción | 9 |
+| Referencias con descripción vacía | 47 |
+| Referencias sin precio | 1 |
+| SKU ficticios identificables | 6 |
+
+El precio ausente corresponde a **Hits pequeño lulo**, fila 18, y queda vacío. Las fórmulas fotográficas del Excel devolvían `#VALUE!` al leer sus resultados guardados. Las asociaciones se recuperaron mediante la fila y el nombre exacto de `Correspondencia_productos.csv`, que coincidieron en las 56 filas. Las fotos suministradas se convirtieron a JPEG, se centraron sobre un lienzo blanco y se conservaron sus envases y etiquetas. Por referencia quedan pendientes el IVA, las existencias, el peso, las dimensiones, los códigos de barras y la información obligatoria de alimentos o cosméticos que corresponda. Las 9 descripciones facilitadas son las únicas incorporadas.
+
+El carrusel muestra «Pedidos desde 25 €» con el importe configurado en **Reglas de pedido**. El texto se acortó sin modificar el cálculo del mínimo.
