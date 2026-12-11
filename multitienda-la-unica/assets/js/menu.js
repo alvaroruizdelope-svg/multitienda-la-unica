@@ -107,7 +107,9 @@
 	dots.forEach((dot, index) => dot.addEventListener('click', () => show(index, true)));
 	pause.addEventListener('click', () => {
 		paused = !paused;
-		pause.setAttribute('aria-pressed', String(paused));
+		pause.setAttribute('aria-label', paused ? pause.dataset.playLabel : pause.dataset.pauseLabel);
+		pause.querySelector('.hero-icon-pause').toggleAttribute('hidden', paused);
+		pause.querySelector('.hero-icon-play').toggleAttribute('hidden', !paused);
 		schedule();
 	});
 	carousel.addEventListener('pointerenter', (event) => {

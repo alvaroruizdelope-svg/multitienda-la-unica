@@ -2,7 +2,7 @@
 /**
  * Plugin Name: La Única – Reglas de pedido
  * Description: Importe mínimo y destinos admitidos en WooCommerce.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 8.2
  * Requires Plugins: woocommerce
  */
@@ -46,32 +46,63 @@ add_filter( 'woocommerce_countries_shipping_countries', static function ( array 
 	return array_intersect_key( $countries, array_fill_keys( allowed_countries(), true ) );
 } );
 
-function destination_error( string $country, string $state, string $postcode, bool $final = false ): string {
+function destination_error( string $country, string $state, string $postcode, bool $final = false, string $city = '' ): string {
+	$country  = strtoupper( trim( $country ) );
+	$state    = strtoupper( trim( $state ) );
+	$postcode = trim( $postcode );
+
 	if ( '' === $country ) {
 		return $final ? 'Indica el país de destino del pedido.' : '';
 	}
 	if ( ! in_array( $country, allowed_countries(), true ) ) {
-		return 'Actualmente solo realizamos envíos a España.';
+		return 'Actualmente solo realizamos envíos a España peninsular.';
 	}
 	if ( 'ES' !== $country ) {
 		return '';
 	}
 
-	$postcode = preg_replace( '/\s+/', '', $postcode );
-	$prefix   = substr( $postcode, 0, 2 );
-	if ( in_array( $state, array( 'GC', 'TF' ), true ) || in_array( $prefix, array( '35', '38' ), true ) ) {
-		return 'Actualmente no realizamos envíos a Canarias.';
+	// Prefijos postales y códigos de provincia de WooCommerce.
+	$province_by_prefix = array(
+		'01' => 'VI', '02' => 'AB', '03' => 'A',  '04' => 'AL', '05' => 'AV',
+		'06' => 'BA', '07' => 'PM', '08' => 'B',  '09' => 'BU', '10' => 'CC',
+		'11' => 'CA', '12' => 'CS', '13' => 'CR', '14' => 'CO', '15' => 'C',
+		'16' => 'CU', '17' => 'GI', '18' => 'GR', '19' => 'GU', '20' => 'SS',
+		'21' => 'H',  '22' => 'HU', '23' => 'J',  '24' => 'LE', '25' => 'L',
+		'26' => 'LO', '27' => 'LU', '28' => 'M',  '29' => 'MA', '30' => 'MU',
+		'31' => 'NA', '32' => 'OR', '33' => 'O',  '34' => 'P',  '35' => 'GC',
+		'36' => 'PO', '37' => 'SA', '38' => 'TF', '39' => 'S',  '40' => 'SG',
+		'41' => 'SE', '42' => 'SO', '43' => 'T',  '44' => 'TE', '45' => 'TO',
+		'46' => 'V',  '47' => 'VA', '48' => 'BI', '49' => 'ZA', '50' => 'Z',
+		'51' => 'CE', '52' => 'ML',
+	);
+	$postal_province = $province_by_prefix[ substr( $postcode, 0, 2 ) ] ?? '';
+	$excluded = array( 'PM', 'GC', 'TF', 'CE', 'ML' );
+	if ( in_array( $state, $excluded, true ) || in_array( $postal_province, $excluded, true ) ) {
+		return 'Actualmente solo realizamos envíos a España peninsular. El destino indicado queda fuera de esta zona.';
 	}
-	if ( in_array( $state, array( 'CE', 'ML' ), true ) || in_array( $prefix, array( '51', '52' ), true ) ) {
-		return 'Los envíos a Ceuta y Melilla están pendientes de confirmación.';
+
+	// Algunas localidades insulares comparten provincia con destinos peninsulares.
+	$island_postcodes = apply_filters( 'la_unica_insular_postcodes', array( '03138', '36626' ) );
+	$island_cities    = array( 'tabarca', 'isla-de-tabarca', 'a-illa-de-arousa', 'illa-de-arousa', 'isla-de-arosa', 'isla-de-ons', 'illa-de-ons', 'isla-de-la-toja', 'illa-da-toxa', 'islas-cies', 'illas-cies' );
+	if ( in_array( $postcode, (array) $island_postcodes, true ) || in_array( sanitize_title( $city ), $island_cities, true ) ) {
+		return 'Actualmente solo realizamos envíos a España peninsular. Las direcciones insulares quedan excluidas.';
 	}
-	return $final && ! preg_match( '/^(?:0[1-9]|[1-4][0-9]|50)[0-9]{3}$/D', $postcode )
-		? 'Indica un código postal español válido para el envío.' : '';
+
+	if ( ( $final || '' !== $postcode ) && ( ! preg_match( '/^[0-9]{5}$/D', $postcode ) || '' === $postal_province ) ) {
+		return 'Indica un código postal válido de España peninsular.';
+	}
+	if ( ( $final || '' !== $state ) && ! in_array( $state, $province_by_prefix, true ) ) {
+		return 'Selecciona la provincia peninsular del destino.';
+	}
+	if ( '' !== $postal_province && '' !== $state && $postal_province !== $state ) {
+		return 'El código postal no corresponde a la provincia de envío seleccionada.';
+	}
+	return '';
 }
 
 add_filter( 'woocommerce_package_rates', static function ( array $rates, array $package ): array {
 	$address = $package['destination'];
-	return destination_error( $address['country'] ?? '', $address['state'] ?? '', $address['postcode'] ?? '' ) ? array() : $rates;
+	return destination_error( $address['country'] ?? '', $address['state'] ?? '', $address['postcode'] ?? '', false, $address['city'] ?? '' ) ? array() : $rates;
 }, 100, 2 );
 
 function minimum_error( float $total ): string {
@@ -87,9 +118,26 @@ function cart_minimum_error( \WC_Cart $cart ): string {
 	return $cart->is_empty() ? '' : minimum_error( (float) $cart->get_cart_contents_total() + (float) $cart->get_cart_contents_tax() );
 }
 
+function cart_destination_error( \WC_Cart $cart ): string {
+	if ( $cart->is_empty() || ! $cart->needs_shipping() ) {
+		return '';
+	}
+	$customer = $cart->get_customer();
+	$postcode = $customer->get_shipping_postcode();
+	// Evita avisos sobre la dirección estimada de un carrito nuevo.
+	return '' === $postcode ? '' : destination_error(
+		$customer->get_shipping_country(), $customer->get_shipping_state(), $postcode, false, $customer->get_shipping_city()
+	);
+}
+
 function show_remaining(): void {
-	if ( WC()->cart && ( $message = cart_minimum_error( WC()->cart ) ) ) {
-		wc_print_notice( $message, 'notice' );
+	if ( ! WC()->cart ) {
+		return;
+	}
+	foreach ( array( cart_minimum_error( WC()->cart ), cart_destination_error( WC()->cart ) ) as $message ) {
+		if ( $message ) {
+			wc_print_notice( $message, 'notice' );
+		}
 	}
 }
 add_action( 'woocommerce_before_cart', __NAMESPACE__ . '\show_remaining' );
@@ -100,7 +148,7 @@ add_action( 'woocommerce_after_checkout_validation', static function ( array $da
 		$errors->add( 'la_unica_minimum', $message );
 	}
 	$prefix = ! empty( $data['ship_to_different_address'] ) && WC()->cart->needs_shipping() ? 'shipping_' : 'billing_';
-	$message = destination_error( $data[ $prefix . 'country' ] ?? '', $data[ $prefix . 'state' ] ?? '', $data[ $prefix . 'postcode' ] ?? '', true );
+	$message = destination_error( $data[ $prefix . 'country' ] ?? '', $data[ $prefix . 'state' ] ?? '', $data[ $prefix . 'postcode' ] ?? '', true, $data[ $prefix . 'city' ] ?? '' );
 	if ( $message ) {
 		$errors->add( 'la_unica_destination', $message );
 	}
@@ -109,6 +157,9 @@ add_action( 'woocommerce_after_checkout_validation', static function ( array $da
 function store_cart_notice( \WP_Error $errors, \WC_Cart $cart ): void {
 	if ( $message = cart_minimum_error( $cart ) ) {
 		$errors->add( 'la_unica_minimum', $message );
+	}
+	if ( $message = cart_destination_error( $cart ) ) {
+		$errors->add( 'la_unica_destination', $message );
 	}
 }
 add_action( 'woocommerce_store_api_cart_errors', __NAMESPACE__ . '\store_cart_notice', 10, 2 );
@@ -142,13 +193,23 @@ function order_error( \WC_Order $order ): array {
 		return array( 'la_unica_minimum', $message );
 	}
 
-	$shipping = $order->get_shipping_country() || $order->get_shipping_postcode() || $order->get_shipping_address_1();
-	$message  = $shipping
-		? destination_error( $order->get_shipping_country(), $order->get_shipping_state(), $order->get_shipping_postcode(), true )
-		: destination_error( $order->get_billing_country(), $order->get_billing_state(), $order->get_billing_postcode(), true );
-
+	$message = order_destination_error( $order );
 	return $message ? array( 'la_unica_destination', $message ) : array();
 }
+
+function order_destination_error( \WC_Order $order ): string {
+	$shipping = $order->get_shipping_country() || $order->get_shipping_postcode() || $order->get_shipping_address_1();
+	return $shipping
+		? destination_error( $order->get_shipping_country(), $order->get_shipping_state(), $order->get_shipping_postcode(), true, $order->get_shipping_city() )
+		: destination_error( $order->get_billing_country(), $order->get_billing_state(), $order->get_billing_postcode(), true, $order->get_billing_city() );
+}
+
+// Indica el motivo antes de que la Store API reclame un método de envío.
+add_action( 'woocommerce_store_api_checkout_update_order_from_request', static function ( \WC_Order $order, \WP_REST_Request $request ): void {
+	if ( 'POST' === $request->get_method() && ( $message = order_destination_error( $order ) ) ) {
+		throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'la_unica_destination', $message, 400 );
+	}
+}, 1, 2 );
 
 add_action( 'woocommerce_checkout_order_processed', static function ( $order_id, array $data, \WC_Order $order ): void {
 	if ( $error = order_error( $order ) ) {

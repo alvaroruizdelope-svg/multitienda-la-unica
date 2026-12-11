@@ -7,9 +7,15 @@ $minimum = function_exists( 'LaUnica\ReglasPedido\minimum' ) ? LaUnica\ReglasPed
 		<button type="button" class="hero-arrow hero-next" aria-label="<?php esc_attr_e( 'Siguiente diapositiva', 'multitienda-la-unica' ); ?>">›</button>
 		<div class="hero-dots" role="group" aria-label="<?php esc_attr_e( 'Elegir diapositiva', 'multitienda-la-unica' ); ?>">
 			<button type="button" data-hero-dot aria-controls="hero-compra" aria-current="true" aria-label="<?php esc_attr_e( 'Compra en La Única', 'multitienda-la-unica' ); ?>"></button>
-			<button type="button" data-hero-dot aria-controls="hero-envios" aria-label="<?php esc_attr_e( 'Envíos nacionales', 'multitienda-la-unica' ); ?>"></button>
+			<button type="button" data-hero-dot aria-controls="hero-envios" aria-label="<?php esc_attr_e( 'Envíos a la península', 'multitienda-la-unica' ); ?>"></button>
 		</div>
-		<button type="button" class="hero-pause" aria-pressed="false"><?php esc_html_e( 'Pausar carrusel', 'multitienda-la-unica' ); ?></button>
+		<button type="button" class="hero-pause"
+			aria-label="<?php esc_attr_e( 'Pausar la reproducción automática', 'multitienda-la-unica' ); ?>"
+			data-pause-label="<?php esc_attr_e( 'Pausar la reproducción automática', 'multitienda-la-unica' ); ?>"
+			data-play-label="<?php esc_attr_e( 'Reanudar la reproducción automática', 'multitienda-la-unica' ); ?>">
+			<svg class="hero-icon-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h3v10H4zm5 0h3v10H9z"/></svg>
+			<svg class="hero-icon-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" hidden><path fill="currentColor" d="M5 3l8 5-8 5z"/></svg>
+		</button>
 	</div>
 	<div class="hero-slides">
 		<section class="hero" id="hero-compra" aria-label="1 de 2">
@@ -26,8 +32,8 @@ $minimum = function_exists( 'LaUnica\ReglasPedido\minimum' ) ? LaUnica\ReglasPed
 		</section>
 		<section class="hero hero-shipping" id="hero-envios" aria-label="2 de 2">
 			<div class="hero-copy">
-				<h2><?php esc_html_e( '¡Envíos a nivel nacional!', 'multitienda-la-unica' ); ?></h2>
-				<p><?php esc_html_e( 'Envíos a toda España, excepto Canarias.', 'multitienda-la-unica' ); ?></p>
+				<h2><?php esc_html_e( '¡Envíos a toda la península!', 'multitienda-la-unica' ); ?></h2>
+				<p><?php esc_html_e( 'Recibe tus pedidos en cualquier punto de España peninsular.', 'multitienda-la-unica' ); ?></p>
 				<?php if ( $minimum > 0 ) : ?>
 					<p class="hero-minimum"><strong><?php
 						$amount = function_exists( 'wc_price' )

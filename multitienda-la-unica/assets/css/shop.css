@@ -250,10 +250,14 @@ input, select, textarea { max-width: 100%; min-width: 0; }
 .hero-shipping { margin-top: 1rem; }
 .hero-carousel.is-ready { display: flex; flex-direction: column-reverse; gap: .5rem; }
 .hero-carousel.is-ready .hero-shipping { margin-top: 0; }
-.hero-controls, .hero-dots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem; }
+.hero-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.hero-dots { display: flex; justify-content: center; grid-area: 1 / 2; }
+.hero-previous { grid-area: 1 / 1; justify-self: end; }
+.hero-next { grid-area: 1 / 3; justify-self: start; }
+.hero-pause { grid-area: 1 / 3; justify-self: end; }
 .hero-controls button { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .65rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--paper); color: var(--navy); cursor: pointer; }
 .hero-controls .hero-arrow { font-size: 1.65rem; line-height: 1; }
-.hero-controls .hero-pause { font-size: .875rem; }
+.hero-controls .hero-pause { padding: 0; border-color: transparent; background: transparent; color: var(--green-dark); }
 .hero-dots button { border-color: transparent; }
 .hero-dots button::before { content: ""; width: .625rem; height: .625rem; border: 1px solid var(--green-dark); border-radius: 50%; }
 .hero-dots button[aria-current="true"]::before { background: var(--green-dark); }
