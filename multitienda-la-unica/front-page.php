@@ -1,24 +1,15 @@
 <?php get_header(); ?>
 <main id="contenido" class="wrap home-content" tabindex="-1">
-	<section class="hero">
-		<div class="hero-copy">
-			<h1><?php esc_html_e( 'Todo lo que necesitas, en un solo lugar.', 'multitienda-la-unica' ); ?></h1>
-			<p><?php esc_html_e( 'Descubre nuestros productos y novedades.', 'multitienda-la-unica' ); ?></p>
-			<?php if ( function_exists( 'WC' ) ) : ?>
-				<a class="button-primary" href="<?php echo esc_url( la_unica_shop_url() ); ?>"><?php esc_html_e( 'Ver productos', 'multitienda-la-unica' ); ?> <span aria-hidden="true">→</span></a>
-			<?php endif; ?>
-		</div>
-		<?php if ( is_readable( get_theme_file_path( '/assets/images/compra.webp' ) ) ) : ?>
-			<img class="hero-image" src="<?php echo esc_url( get_theme_file_uri( '/assets/images/compra.webp' ) ); ?>" alt="" width="900" height="600" fetchpriority="high">
-		<?php endif; ?>
-	</section>
+	<?php get_template_part( 'template-parts/hero-carousel' ); ?>
 	<section class="home-section" aria-labelledby="categories-heading">
 		<h2 id="categories-heading"><?php esc_html_e( 'Compra por categorías', 'multitienda-la-unica' ); ?></h2>
 		<?php
-		$categories = taxonomy_exists( 'product_cat' ) ? get_terms( array(
+		$category_ids = taxonomy_exists( 'product_cat' ) && function_exists( 'WC' ) ? la_unica_colombian_category_ids() : array();
+		$categories = $category_ids ? get_terms( array(
 			'taxonomy' => 'product_cat',
 			'parent' => 0,
-			'hide_empty' => true,
+			'include' => $category_ids,
+			'hide_empty' => false,
 			'exclude' => array( (int) get_option( 'default_product_cat' ) ),
 		) ) : array();
 		?>

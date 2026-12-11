@@ -163,11 +163,8 @@ function la_unica_product_availability() {
 		$availability = __( 'Disponible', 'multitienda-la-unica' );
 	}
 	printf( '<p class="product-availability">%s</p>', esc_html( $availability ) );
-	if ( is_array( get_query_var( 'la_unica_catalog' ) ) && taxonomy_exists( 'pa_origen' ) ) {
-		$origin = $product->get_attribute( 'pa_origen' );
-		if ( '' !== $origin ) {
-			printf( '<p class="product-availability">%s</p>', esc_html( sprintf( __( 'Origen: %s', 'multitienda-la-unica' ), $origin ) ) );
-		}
+	if ( is_array( get_query_var( 'la_unica_catalog' ) ) ) {
+		printf( '<p class="product-availability">%s</p>', esc_html__( 'Origen: Colombia', 'multitienda-la-unica' ) );
 	}
 }
 add_action( 'woocommerce_after_shop_loop_item_title', 'la_unica_product_availability', 15 );
@@ -200,7 +197,6 @@ function la_unica_origin_links() {
 	}
 
 	$origins = array(
-		'espana'   => __( 'Productos españoles', 'multitienda-la-unica' ),
 		'colombia' => __( 'Productos colombianos', 'multitienda-la-unica' ),
 	);
 	$links = array();
@@ -224,6 +220,7 @@ function la_unica_origin_links() {
 
 require_once get_theme_file_path( '/inc/contact.php' );
 require_once get_theme_file_path( '/inc/catalog-filters.php' );
+require_once get_theme_file_path( '/inc/colombian-catalog.php' );
 
 function la_unica_catalog_offers( $query ) {
 	if ( ! is_shop() || '1' !== ( $_GET['la_unica_ofertas'] ?? '' ) ) {

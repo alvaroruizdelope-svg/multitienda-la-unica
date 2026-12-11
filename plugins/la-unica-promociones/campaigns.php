@@ -33,7 +33,6 @@ function campaign_types(): array {
 		'manual' => 'Productos seleccionados manualmente',
 		'new' => 'Productos nuevos (últimos 30 días)',
 		'colombia' => 'Productos de Colombia',
-		'espana' => 'Productos de España',
 		'sale' => 'Productos en oferta',
 		'featured' => 'Productos destacados',
 	);
@@ -119,6 +118,7 @@ function public_product( $product ): bool {
 	return $product instanceof \WC_Product && ! $product->is_type( 'variation' ) &&
 		'publish' === $product->get_status() && $product->is_in_stock() &&
 		'hidden' !== $product->get_catalog_visibility() &&
+		has_term( 'colombia', 'pa_origen', $product->get_id() ) &&
 		'' === get_post_field( 'post_password', $product->get_id() );
 }
 
@@ -126,6 +126,9 @@ function campaign_products( array $options ): array {
 	$args = array( 'status' => 'publish', 'visibility' => 'visible', 'limit' => $options['limit'], 'orderby' => 'date', 'order' => 'DESC' );
 	$type = $options['campaign'];
 	$sort = $options['order'];
+	if ( ! isset( campaign_types()[ $type ] ) || ! taxonomy_exists( 'pa_origen' ) ) {
+		return array();
+	}
 
 	if ( 'manual' === $type ) {
 		$products = array();
@@ -161,10 +164,6 @@ function campaign_products( array $options ): array {
 		$args['featured'] = true;
 	} elseif ( 'new' === $type ) {
 		$args['date_created'] = '>=' . ( time() - 30 * DAY_IN_SECONDS );
-	} elseif ( ! taxonomy_exists( 'pa_origen' ) ) {
-		return array();
-	} else {
-		$args['lau_promo_origin'] = $type;
 	}
 
 	if ( 'title' === $sort ) {
@@ -184,9 +183,7 @@ add_filter( 'woocommerce_product_data_store_cpt_get_products_query', static func
 	}
 	$wp_query['has_password'] = false;
 	$wp_query['meta_query'][] = array( 'key' => '_stock_status', 'value' => array( 'instock', 'onbackorder' ), 'compare' => 'IN' );
-	if ( ! empty( $args['lau_promo_origin'] ) ) {
-		$wp_query['tax_query'][] = array( 'taxonomy' => 'pa_origen', 'field' => 'slug', 'terms' => array( $args['lau_promo_origin'] ) );
-	}
+	$wp_query['tax_query'][] = array( 'taxonomy' => 'pa_origen', 'field' => 'slug', 'terms' => array( 'colombia' ) );
 	if ( ! empty( $args['lau_promo_price'] ) ) {
 		$wp_query['meta_key'] = '_price';
 		$wp_query['orderby'] = 'meta_value_num';

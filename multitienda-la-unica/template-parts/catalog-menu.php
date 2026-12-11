@@ -7,14 +7,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$categories = wp_list_categories( array(
+$category_ids = la_unica_colombian_category_ids();
+$categories = $category_ids ? wp_list_categories( array(
 	'taxonomy'     => 'product_cat',
 	'title_li'     => '',
 	'hide_empty'   => false,
+	'include'      => $category_ids,
 	'hierarchical' => true,
 	'show_option_none' => '',
 	'echo'         => false,
-) );
+) ) : '';
 ?>
 <details class="catalog-menu">
 	<summary>

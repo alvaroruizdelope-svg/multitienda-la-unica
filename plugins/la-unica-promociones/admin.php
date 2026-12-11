@@ -38,7 +38,7 @@ add_action( 'wp_ajax_lau_promo_products', static function () {
 		$store = \WC_Data_Store::load( 'product' );
 		foreach ( $store->search_products( $term, '', false, false, 20 ) as $id ) {
 			$product = wc_get_product( $id );
-			if ( $product && ! $product->is_type( 'variation' ) ) {
+			if ( $product && ! $product->is_type( 'variation' ) && has_term( 'colombia', 'pa_origen', $product->get_id() ) ) {
 				$results[] = array( 'id' => $product->get_id(), 'name' => product_label( $product ) );
 			}
 		}
@@ -80,7 +80,11 @@ function sanitize_settings( $input ): array {
 	$clean['popup_text'] = input_text( $input, 'popup_text' );
 	$type = input_text( $input, 'campaign' );
 	$order = input_text( $input, 'order' );
-	$clean['campaign'] = isset( campaign_types()[ $type ] ) ? $type : $clean['campaign'];
+	$clean['campaign'] = isset( campaign_types()[ $type ] ) ? $type : '';
+	if ( '' === $clean['campaign'] && $clean['popup_enabled'] ) {
+		$clean['popup_enabled'] = false;
+		add_settings_error( OPTION, 'lau_promo_campaign', 'Elige un tipo de promoción disponible antes de activar la ventana.' );
+	}
 	$clean['order'] = isset( order_types()[ $order ] ) ? $order : $clean['order'];
 	$limit = input_text( $input, 'limit' );
 	$delay = input_text( $input, 'delay' );
@@ -93,7 +97,7 @@ function sanitize_settings( $input ): array {
 			continue;
 		}
 		$product = wc_get_product( (int) $id );
-		if ( $product && ! $product->is_type( 'variation' ) && 'trash' !== $product->get_status() ) {
+		if ( $product && ! $product->is_type( 'variation' ) && has_term( 'colombia', 'pa_origen', $product->get_id() ) && 'trash' !== $product->get_status() ) {
 			$clean['products'][] = $product->get_id();
 		}
 	}
@@ -179,7 +183,12 @@ function admin_page(): void {
 				<?php
 				field( 'popup_title', 'Título promocional', $options['popup_title'] );
 				field( 'popup_text', 'Mensaje promocional', $options['popup_text'], 'text', 'Opcional. Añade solo información que puedas confirmar.' );
-				select_field( 'campaign', 'Tipo de promoción', campaign_types(), $options['campaign'] );
+				$types = campaign_types();
+				if ( ! isset( $types[ $options['campaign'] ] ) ) {
+					$types = array( '' => 'Selecciona un tipo de promoción' ) + $types;
+					$options['campaign'] = '';
+				}
+				select_field( 'campaign', 'Tipo de promoción', $types, $options['campaign'] );
 				?>
 				<div data-lau-picker>
 					<label for="lau-product-search"><strong>Seleccionar productos manualmente</strong></label><br>
@@ -191,7 +200,7 @@ function admin_page(): void {
 					<ol data-lau-chosen>
 						<?php foreach ( $options['products'] as $id ) : ?>
 							<?php $product = wc_get_product( $id ); ?>
-							<?php if ( $product ) : ?>
+							<?php if ( $product && has_term( 'colombia', 'pa_origen', $product->get_id() ) ) : ?>
 								<li>
 									<input type="hidden" name="lau_promotions[products][]" value="<?php echo esc_attr( (string) $id ); ?>">
 									<span><?php echo esc_html( product_label( $product ) ); ?></span>

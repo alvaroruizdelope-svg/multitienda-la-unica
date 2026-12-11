@@ -14,8 +14,6 @@ $target  = la_unica_shop_url();
 if ( $term instanceof WP_Term ) {
 	if ( 'product_cat' === $term->taxonomy && '' === $filters['lu_categoria'] ) {
 		$filters['lu_categoria'] = $term->slug;
-	} elseif ( 'pa_origen' === $term->taxonomy && '' === $filters['lu_origen'] ) {
-		$filters['lu_origen'] = $term->slug;
 	} elseif ( ! in_array( $term->taxonomy, array( 'product_cat', 'pa_origen' ), true ) ) {
 		$archive_url = get_term_link( $term );
 		if ( ! is_wp_error( $archive_url ) ) {
@@ -24,13 +22,7 @@ if ( $term instanceof WP_Term ) {
 	}
 }
 
-$origins = taxonomy_exists( 'pa_origen' ) ? get_terms( array( 'taxonomy' => 'pa_origen', 'hide_empty' => false ) ) : array();
-if ( is_wp_error( $origins ) ) {
-	$origins = array();
-}
-if ( '' === $filters['lu_origen'] ) {
-	$filters['lu_origen'] = sanitize_title( la_unica_catalog_input( 'filter_origen' ) );
-}
+$category_ids = la_unica_colombian_category_ids();
 
 $route = array();
 if ( is_search() ) {
@@ -61,28 +53,23 @@ if ( '1' === la_unica_catalog_input( 'la_unica_ofertas' ) && is_shop() && ! is_s
 
 			<label for="lu-category"><?php esc_html_e( 'Categoría', 'multitienda-la-unica' ); ?></label>
 			<?php
-			wp_dropdown_categories( array(
-				'taxonomy'        => 'product_cat',
-				'name'            => 'lu_categoria',
-				'id'              => 'lu-category',
-				'hide_empty'      => false,
-				'hierarchical'    => true,
-				'value_field'     => 'slug',
-				'selected'        => $filters['lu_categoria'],
-				'show_option_all' => __( 'Todas las categorías', 'multitienda-la-unica' ),
-				'hide_if_empty'   => false,
-			) );
+			if ( $category_ids ) {
+				wp_dropdown_categories( array(
+					'taxonomy'        => 'product_cat',
+					'name'            => 'lu_categoria',
+					'id'              => 'lu-category',
+					'hide_empty'      => false,
+					'include'         => $category_ids,
+					'hierarchical'    => true,
+					'value_field'     => 'slug',
+					'selected'        => $filters['lu_categoria'],
+					'show_option_all' => __( 'Todas las categorías', 'multitienda-la-unica' ),
+					'hide_if_empty'   => false,
+				) );
+			} else {
+				echo '<select id="lu-category" disabled><option>' . esc_html__( 'Todas las categorías', 'multitienda-la-unica' ) . '</option></select>';
+			}
 			?>
-
-			<?php if ( $origins ) : ?>
-				<label for="lu-origin"><?php esc_html_e( 'Origen', 'multitienda-la-unica' ); ?></label>
-				<select name="lu_origen" id="lu-origin">
-					<option value=""><?php esc_html_e( 'Todos los orígenes', 'multitienda-la-unica' ); ?></option>
-					<?php foreach ( $origins as $origin ) : ?>
-						<option value="<?php echo esc_attr( $origin->slug ); ?>" <?php selected( $filters['lu_origen'], $origin->slug ); ?>><?php echo esc_html( $origin->name ); ?></option>
-					<?php endforeach; ?>
-				</select>
-			<?php endif; ?>
 
 			<fieldset class="catalog-price-range">
 				<legend><?php echo esc_html( sprintf( __( 'Precio (%s)', 'multitienda-la-unica' ), get_woocommerce_currency() ) ); ?></legend>

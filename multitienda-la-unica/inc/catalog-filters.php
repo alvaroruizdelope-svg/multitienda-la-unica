@@ -19,7 +19,6 @@ function la_unica_catalog_stock_options() {
 function la_unica_catalog_filters() {
 	$filters = array(
 		'lu_categoria' => sanitize_title( la_unica_catalog_input( 'lu_categoria' ) ),
-		'lu_origen'    => sanitize_title( la_unica_catalog_input( 'lu_origen' ) ),
 		'lu_stock'     => sanitize_key( la_unica_catalog_input( 'lu_stock' ) ),
 	);
 	if ( '0' === $filters['lu_categoria'] ) {
@@ -79,7 +78,7 @@ function la_unica_apply_catalog_filters( $query ) {
 	if ( $existing ) {
 		$tax[] = $existing;
 	}
-	foreach ( array( 'lu_categoria' => 'product_cat', 'lu_origen' => 'pa_origen' ) as $key => $taxonomy ) {
+	foreach ( array( 'lu_categoria' => 'product_cat' ) as $key => $taxonomy ) {
 		if ( $filters[ $key ] && taxonomy_exists( $taxonomy ) ) {
 			$tax[] = array(
 				'taxonomy'         => $taxonomy,

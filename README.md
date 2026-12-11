@@ -38,7 +38,7 @@ Después de copiar la carpeta completa y activar el tema en tu WordPress local d
 2. Pulsa **Importar productos de demostración**. WordPress incorpora las imágenes a la biblioteca y WooCommerce crea los productos, las categorías y el atributo global **Origen** según haga falta. El resumen indica cuántos productos se han creado u omitido y si hubo algún error.
 3. Abre la portada y comprueba **Compra por origen**, **Ofertas destacadas** y **Productos destacados**. Busca `LUNICA-DEMO-` en **Productos** para revisar las seis fichas.
 
-En una instalación nueva, la importación crea seis artículos visibles con **[DEMO]** en el nombre. Las ilustraciones, los precios y las existencias son de prueba. **Origen** es una clasificación comercial editable en **Productos → Atributos**. Los slugs `origen`, `espana` y `colombia` enlazan el atributo con la portada. Si los archivos de origen devuelven un 404 tras importar, vuelve a guardar **Ajustes → Enlaces permanentes**.
+En una instalación nueva, la importación crea seis artículos con **[DEMO]** en el nombre. El catálogo público solo muestra los que tienen el origen Colombia. Las ilustraciones, los precios y las existencias son de prueba. **Origen** es una clasificación comercial editable en **Productos → Atributos**. Los slugs `origen` y `colombia` enlazan el atributo con la portada. Si los archivos de origen devuelven un 404 tras importar, vuelve a guardar **Ajustes → Enlaces permanentes**.
 
 La activación y las actualizaciones del tema no ejecutan el importador. Si vuelves a pulsar el botón, el importador omite los SKU existentes y crea solo los que falten. El CSV y las imágenes ya viajan dentro de la carpeta del tema, por lo que basta con copiar esa carpeta.
 
@@ -51,7 +51,7 @@ La activación y las actualizaciones del tema no ejecutan el importador. Si vuel
 ## Fase 4 · Búsqueda y filtros
 
 - Escribe un nombre o palabras de la descripción en el buscador de la cabecera. Por ejemplo, con la demostración importada, prueba `AJI` y un término sin coincidencias.
-- En **Filtros y ordenación**, combina una categoría o subcategoría, un origen, un intervalo de precio y una disponibilidad. Prueba **Aperitivos → Patatas fritas**, **Colombia**, un máximo de **2,30** si el catálogo usa euros y la opción con existencias. El filtro de precios utiliza el rango de WooCommerce, con el precio de oferta cuando procede.
+- En **Filtros y ordenación**, combina una categoría o subcategoría, un intervalo de precio y una disponibilidad. Prueba **Aperitivos → Patatas fritas**, un máximo de **2,30** si el catálogo usa euros y la opción con existencias. El filtro de precios utiliza el rango de WooCommerce, con el precio de oferta cuando procede.
 - Prueba los dos órdenes por precio y **Novedades**. Si hay más productos que el tamaño de página del catálogo, avanza de página y recarga para confirmar que se conserva la búsqueda y los filtros.
 - **Limpiar filtros** conserva el término de búsqueda si lo hay. **Volver al catálogo completo** elimina también la búsqueda. En móvil, abre **Filtros y ordenación** con el botón desplegable.
 - Los resultados respetan la visibilidad y el ajuste de WooCommerce para ocultar productos agotados. Las búsquedas y combinaciones de filtros se marcan como `noindex`. Los archivos de categoría y origen sin filtros adicionales mantienen su comportamiento normal.
@@ -113,7 +113,7 @@ Conserva **Solo primera compra** marcado en el cupón para que WooCommerce recha
 ### Configurar la ventana de productos
 
 1. Escribe el título y, si quieres, un mensaje. El nombre, la foto disponible, la descripción, el enlace y el precio con impuestos calculados por WooCommerce se obtienen del catálogo.
-2. Elige productos manuales, nuevos de los últimos 30 días, de Colombia, de España, en oferta o destacados. Las campañas por país usan el atributo **Origen** (`pa_origen`) y sus términos `colombia` y `espana`.
+2. Elige productos manuales, nuevos de los últimos 30 días, de Colombia, en oferta o destacados. Todas las campañas seleccionan productos con el término `colombia` del atributo **Origen** (`pa_origen`). Si había una campaña de España guardada, queda sin publicaciones hasta que elijas un tipo vigente. Su configuración se conserva hasta que la guardes de nuevo.
 3. Para una selección manual, busca por nombre o SKU, añade los productos y reordénalos con las flechas. Con **Orden de selección** se respeta esa lista. También puedes ordenar por fecha, nombre o precio y mostrar entre 1 y 8 productos.
 4. Elige la espera en segundos. El valor inicial es 5. Guarda y abre la vista previa para comprobar la selección. Activa la ventana cuando la campaña esté lista.
 
@@ -126,3 +126,15 @@ El inicio es inclusivo y el fin es exclusivo. Las horas usan la zona configurada
 Para comprobar una campaña, usa una ventana privada nueva. Revisa la barra con el cupón activo, cambia su porcentaje o código en un cupón de prueba y recarga. Compara una cuenta sin pedidos con otra que tenga un pedido válido. Para la ventana, prueba primero con un producto y luego con varios. Revisa los enlaces, el teclado y el cierre. Navega a otra página de la tienda para confirmar que no se repite en la misma sesión. Comprueba también el carrito y la pantalla de compra.
 
 Mientras alguna campaña está activada, las páginas de catálogo donde puede mostrarse se sirven sin caché de página completa para mantener al día la elegibilidad, el precio y las fechas. Si instalas una caché que responde antes de que se ejecute WordPress, excluye esas páginas de la caché y purga las copias anteriores al activar una campaña. Las imágenes y demás recursos estáticos pueden seguir en caché.
+
+
+## Catálogo colombiano, carrusel y reglas de pedido
+
+1. Actualiza la carpeta del tema y sube [la versión actualizada de Promociones](dist/la-unica-promociones.zip) en **Plugins → Añadir nuevo → Subir plugin**. Confirma la sustitución si WordPress la solicita. Instala y activa también [Reglas de pedido](dist/la-unica-reglas-pedido.zip).
+2. Asigna **Origen → Colombia** a los productos que deban aparecer en el escaparate. El tema conserva los productos de otros orígenes, los pedidos y sus datos en el escritorio. El catálogo público, la búsqueda, los destacados y el selector de categorías muestran la selección colombiana.
+3. En **WooCommerce → Ajustes → General → Reglas de pedido de La Única**, revisa el mínimo (25 de forma predeterminada en la moneda de la tienda). El cálculo suma las líneas de producto con IVA después de descuentos, sin portes ni otros cargos. El carrito y la finalización muestran el importe que falta. Si cambias el valor, la diapositiva de envíos se actualiza con el ajuste.
+4. Verifica una dirección peninsular y una de Baleares, y comprueba el rechazo de Canarias y de destinos fuera de España. Ceuta y Melilla quedan bloqueadas provisionalmente hasta decidir su tratamiento. El plugin respeta las restricciones de envío que ya tenga WooCommerce. Una futura ampliación puede definir países permitidos mediante el filtro `la_unica_allowed_shipping_countries` y sus correspondientes zonas cuando se aprueben.
+5. Comprueba los controles del carrusel con ratón, teclado y gesto táctil. Verifica que la rotación se detiene al pausar y que se mantiene desactivada con la preferencia de movimiento reducido.
+6. Antes de publicar, prueba el carrito clásico y por bloques con importes inferiores e iguales a 25 €, un cupón que deje el importe neto por debajo del mínimo y un pedido válido. Repite con transferencia y con Stripe, Apple Pay y Google Pay en modo de prueba y con dispositivos compatibles. La validación también cubre la pantalla de pago de pedidos pendientes.
+
+Los ZIP de plugins conservan los mismos directorios de instalación. El importe mínimo y los destinos se validan en servidores de WooCommerce, tanto en el flujo clásico como en la Store API que usa el pago rápido de Stripe. Las tarifas, transportistas, cupones y credenciales de los métodos de pago se siguen gestionando en sus ajustes existentes.
