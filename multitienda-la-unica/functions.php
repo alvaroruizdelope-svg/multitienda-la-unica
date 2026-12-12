@@ -55,7 +55,7 @@ function la_unica_primary_menu() {
 	$links = array(
 		__( 'Inicio', 'multitienda-la-unica' )    => home_url( '/' ),
 		__( 'Productos', 'multitienda-la-unica' ) => la_unica_shop_url(),
-		__( 'Ofertas', 'multitienda-la-unica' )   => home_url( '/#ofertas' ),
+		__( 'Ofertas', 'multitienda-la-unica' )   => add_query_arg( 'la_unica_ofertas', '1', la_unica_shop_url() ),
 		__( 'Contacto', 'multitienda-la-unica' )  => la_unica_contact_url(),
 	);
 	echo '<ul>';
@@ -169,42 +169,57 @@ function la_unica_product_availability() {
 }
 add_action( 'woocommerce_after_shop_loop_item_title', 'la_unica_product_availability', 15 );
 
-function la_unica_home_products( $type, $attributes, $empty_message, $full_grid = false ) {
-	$show_empty = static function () use ( $empty_message ) {
-		echo '<p class="empty-state">' . esc_html( $empty_message ) . '</p>';
-	};
+function la_unica_home_products( $type, $attributes, $empty_message = '', $full_grid = false ) {
+	$empty = $empty_message ? '<p class="empty-state">' . esc_html( $empty_message ) . '</p>' : '';
 	if ( ! class_exists( 'WC_Shortcode_Products' ) ) {
-		$show_empty();
-		return;
+		return $empty;
 	}
 
-	$products = new WC_Shortcode_Products( array_merge( array( 'limit' => 4, 'columns' => 4 ), $attributes ), $type );
-
-	$empty_hook = "woocommerce_shortcode_{$type}_loop_no_results";
 	$tax_inclusive = static fn() => 'incl';
 	$lazy_thumbnail = static function ( $attrs, $attachment, $size ) {
 		if ( 'woocommerce_thumbnail' === $size ) {
-			// El carrusel y las categorías preceden a la cuadrícula.
 			$attrs['loading'] = 'lazy';
 			unset( $attrs['fetchpriority'] );
 		}
 		return $attrs;
 	};
-	add_action( $empty_hook, $show_empty );
+	$filter_grid = static function ( $query ) {
+		$filters = la_unica_catalog_filters();
+		$query['la_unica_catalog'] = $filters;
+		$query['tax_query'] = la_unica_catalog_category_query( $query['tax_query'], $filters['lu_categoria'] );
+		return $query;
+	};
+	$total = 0;
+	$count_products = static function () use ( &$total ) {
+		$total = (int) wc_get_loop_prop( 'total' );
+	};
+	$loop_hook = "woocommerce_shortcode_before_{$type}_loop";
+
 	if ( $full_grid ) {
 		add_filter( 'pre_option_woocommerce_tax_display_shop', $tax_inclusive, 100 );
 		add_filter( 'wp_get_attachment_image_attributes', $lazy_thumbnail, 10, 3 );
+		add_filter( 'woocommerce_shortcode_products_query', $filter_grid );
 	}
+	add_action( $loop_hook, $count_products );
 	try {
-		// WooCommerce genera las tarjetas, los precios y los enlaces de compra.
-		echo $products->get_content(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$products = new WC_Shortcode_Products( array_merge( array( 'limit' => 4, 'columns' => 4 ), $attributes ), $type );
+		remove_filter( 'woocommerce_shortcode_products_query', $filter_grid );
+		$html = $products->get_content();
 	} finally {
-		remove_action( $empty_hook, $show_empty );
-		if ( $full_grid ) {
-			remove_filter( 'pre_option_woocommerce_tax_display_shop', $tax_inclusive, 100 );
-			remove_filter( 'wp_get_attachment_image_attributes', $lazy_thumbnail );
-		}
+		remove_action( $loop_hook, $count_products );
+		remove_filter( 'woocommerce_shortcode_products_query', $filter_grid );
+		remove_filter( 'pre_option_woocommerce_tax_display_shop', $tax_inclusive, 100 );
+		remove_filter( 'wp_get_attachment_image_attributes', $lazy_thumbnail );
 	}
+
+	if ( $full_grid ) {
+		/* translators: %s: product count. */
+		$label = sprintf( _n( '%s producto', '%s productos', $total, 'multitienda-la-unica' ), number_format_i18n( $total ) );
+		$label = '<p class="home-product-count">' . esc_html( $label ) . '</p>';
+	} else {
+		$label = '';
+	}
+	return $label . ( $total ? $html : $empty );
 }
 
 if ( is_admin() ) {

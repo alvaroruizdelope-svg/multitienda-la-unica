@@ -7,24 +7,35 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Una lista de inclusión conserva las subcategorías de un término oculto.
-$ids = get_terms( array(
-	'taxonomy'   => 'product_cat',
-	'fields'     => 'ids',
-	'hide_empty' => false,
-	'exclude'    => la_unica_hidden_category_ids(),
+$terms = get_terms( array(
+	'taxonomy' => 'product_cat', 'hide_empty' => false, 'exclude' => la_unica_hidden_category_ids(),
+	'orderby' => 'name', 'order' => 'ASC',
 ) );
-$categories = $ids && ! is_wp_error( $ids ) ? wp_list_categories( array(
-	'taxonomy'         => 'product_cat',
-	'title_li'         => '',
-	'hide_empty'       => false,
-	'include'          => $ids,
-	'orderby'          => 'name',
-	'order'            => 'ASC',
-	'hierarchical'     => true,
-	'show_option_none' => '',
-	'echo'             => false,
-) ) : '';
+$children = array();
+foreach ( is_wp_error( $terms ) ? array() : $terms as $term ) {
+	$children[ $term->parent ][] = $term;
+}
+$render_term = static function ( $term ) use ( &$render_term, $children ) {
+	$url = get_term_link( $term );
+	if ( is_wp_error( $url ) ) {
+		return;
+	}
+	?>
+	<li>
+		<?php if ( ! empty( $children[ $term->term_id ] ) ) : ?>
+			<details class="catalog-subcategories">
+				<summary><?php echo esc_html( $term->name ); ?></summary>
+				<ul class="children">
+					<li><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( sprintf( __( 'Ver todo en %s', 'multitienda-la-unica' ), $term->name ) ); ?></a></li>
+					<?php foreach ( $children[ $term->term_id ] as $child ) { $render_term( $child ); } ?>
+				</ul>
+			</details>
+		<?php else : ?>
+			<a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $term->name ); ?></a>
+		<?php endif; ?>
+	</li>
+	<?php
+};
 ?>
 <details class="catalog-menu">
 	<summary>
@@ -34,17 +45,8 @@ $categories = $ids && ! is_wp_error( $ids ) ? wp_list_categories( array(
 	<nav class="catalog-panel" aria-label="<?php esc_attr_e( 'Catálogo de productos', 'multitienda-la-unica' ); ?>">
 		<button type="button" class="catalog-close" hidden><?php esc_html_e( 'Cerrar catálogo', 'multitienda-la-unica' ); ?> <span aria-hidden="true">×</span></button>
 		<ul class="catalog-shortcuts">
-			<li><a href="<?php echo esc_url( la_unica_shop_url() ); ?>"><?php esc_html_e( 'Todos los productos', 'multitienda-la-unica' ); ?></a></li>
-			<?php foreach ( la_unica_origin_links() as $link ) : ?>
-				<li><a href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?></a></li>
-			<?php endforeach; ?>
-			<li><a href="<?php echo esc_url( add_query_arg( 'la_unica_ofertas', '1', la_unica_shop_url() ) ); ?>"><?php esc_html_e( 'Ofertas disponibles', 'multitienda-la-unica' ); ?></a></li>
+			<li><a href="<?php echo esc_url( la_unica_shop_url() ); ?>"><?php esc_html_e( 'Ver todos los productos', 'multitienda-la-unica' ); ?></a></li>
+			<?php foreach ( la_unica_main_categories() as $term ) { $render_term( $term ); } ?>
 		</ul>
-		<?php if ( trim( $categories ) ) : ?>
-			<p class="catalog-label"><?php esc_html_e( 'Categorías de productos', 'multitienda-la-unica' ); ?></p>
-			<ul class="catalog-categories">
-				<?php echo $categories; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML generado por WordPress. ?>
-			</ul>
-		<?php endif; ?>
 	</nav>
 </details>

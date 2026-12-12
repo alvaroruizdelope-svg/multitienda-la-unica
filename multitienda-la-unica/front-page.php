@@ -3,29 +3,17 @@
 	<?php get_template_part( 'template-parts/hero-carousel' ); ?>
 	<section class="home-section" aria-labelledby="categories-heading">
 		<h2 id="categories-heading"><?php esc_html_e( 'Compra por categorías', 'multitienda-la-unica' ); ?></h2>
-		<?php
-		$categories = taxonomy_exists( 'product_cat' ) ? get_terms( array(
-			'taxonomy'   => 'product_cat',
-			'parent'     => 0,
-			'hide_empty' => false,
-			'exclude'    => la_unica_hidden_category_ids(),
-			'orderby'    => 'name',
-			'order'      => 'ASC',
-		) ) : array();
-		?>
-		<?php if ( ! is_wp_error( $categories ) && $categories ) : ?>
+		<?php $categories = la_unica_main_categories(); ?>
+		<?php if ( $categories ) : ?>
 			<ul class="category-grid">
-				<?php foreach ( $categories as $category ) :
+				<?php foreach ( $categories as $icon => $category ) :
 					$url = get_term_link( $category );
 					if ( is_wp_error( $url ) ) {
 						continue;
 					}
-					$image_id = (int) get_term_meta( $category->term_id, 'thumbnail_id', true );
 					?>
 					<li><a href="<?php echo esc_url( $url ); ?>">
-						<?php if ( $image_id ) : ?>
-							<?php echo wp_get_attachment_image( $image_id, 'woocommerce_thumbnail', false, array( 'alt' => '' ) ); ?>
-						<?php endif; ?>
+						<?php get_template_part( 'template-parts/category-icon', null, array( 'icon' => $icon ) ); ?>
 						<span><?php echo esc_html( $category->name ); ?></span><span aria-hidden="true">→</span>
 					</a></li>
 				<?php endforeach; ?>
@@ -34,18 +22,36 @@
 			<p class="empty-state"><?php esc_html_e( 'Las categorías aparecerán cuando haya productos publicados en ellas.', 'multitienda-la-unica' ); ?></p>
 		<?php endif; ?>
 	</section>
-	<section class="home-section" aria-labelledby="all-products-heading">
+	<section id="todos-productos" class="home-section home-catalog" aria-labelledby="all-products-heading">
 		<h2 id="all-products-heading"><?php esc_html_e( 'Todos nuestros productos', 'multitienda-la-unica' ); ?></h2>
-		<?php la_unica_home_products( 'products', array( 'limit' => -1, 'paginate' => false, 'cache' => false ), __( 'El catálogo estará disponible cuando se publiquen los productos.', 'multitienda-la-unica' ), true ); ?>
+		<?php if ( function_exists( 'WC' ) ) : ?>
+			<?php get_template_part( 'template-parts/home-catalog-filters', null, array( 'categories' => $categories ) ); ?>
+		<?php endif; ?>
+		<?php echo la_unica_home_products(
+			'products',
+			array(
+				'limit' => -1, 'paginate' => false, 'cache' => false,
+				'orderby' => la_unica_catalog_order( 'lu_orden' ),
+				'order' => 'date' === la_unica_catalog_order( 'lu_orden' ) ? 'DESC' : 'ASC',
+			),
+			__( 'No encontramos productos con estos criterios.', 'multitienda-la-unica' ),
+			true
+		); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	</section>
-	<section id="ofertas" class="home-section" aria-labelledby="offers-heading">
-		<h2 id="offers-heading"><?php esc_html_e( 'Ofertas destacadas', 'multitienda-la-unica' ); ?></h2>
-		<?php la_unica_home_products( 'sale_products', array(), __( 'En este momento no hay ofertas activas.', 'multitienda-la-unica' ) ); ?>
-	</section>
-	<section class="home-section" aria-labelledby="featured-heading">
-		<h2 id="featured-heading"><?php esc_html_e( 'Productos destacados', 'multitienda-la-unica' ); ?></h2>
-		<?php la_unica_home_products( 'products', array( 'visibility' => 'featured' ), __( 'Todavía no hay productos destacados.', 'multitienda-la-unica' ) ); ?>
-	</section>
+	<?php $offers = la_unica_home_products( 'sale_products', array() ); ?>
+	<?php if ( $offers ) : ?>
+		<section id="ofertas" class="home-section" aria-labelledby="offers-heading">
+			<h2 id="offers-heading"><?php esc_html_e( 'Ofertas destacadas', 'multitienda-la-unica' ); ?></h2>
+			<?php echo $offers; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</section>
+	<?php endif; ?>
+	<?php $featured = la_unica_home_products( 'products', array( 'visibility' => 'featured' ) ); ?>
+	<?php if ( $featured ) : ?>
+		<section class="home-section" aria-labelledby="featured-heading">
+			<h2 id="featured-heading"><?php esc_html_e( 'Productos destacados', 'multitienda-la-unica' ); ?></h2>
+			<?php echo $featured; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</section>
+	<?php endif; ?>
 	<section class="home-section shop-help" aria-labelledby="help-heading">
 		<h2 id="help-heading"><?php esc_html_e( 'Información de compra', 'multitienda-la-unica' ); ?></h2>
 		<ul>

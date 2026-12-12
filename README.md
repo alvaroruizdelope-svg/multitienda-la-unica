@@ -206,7 +206,7 @@ Consulta el [informe de las 56 fotografías](plugins/la-unica-fotos-catalogo/dat
 
 **Todos nuestros productos**, justo debajo de **Compra por categorías**, muestra en una sola página todas las fichas publicadas y visibles en el catálogo, con el precio con IVA incluido y los controles de compra de WooCommerce. Las imágenes se cargan de forma diferida cuando WordPress considera que están fuera del área inicial. El buscador y los filtros siguen disponibles en el catálogo general.
 
-Para actualizar, sustituye la carpeta `wp-content/themes/multitienda-la-unica` por la carpeta interior del mismo nombre del ZIP (tema 1.5.6). Crea y publica tus productos simples desde **Productos → Añadir nuevo**. El atributo **Origen** es una clasificación opcional y no interviene en la selección base de la portada ni de la tienda.
+Para actualizar, sustituye la carpeta `wp-content/themes/multitienda-la-unica` por la carpeta interior del mismo nombre del ZIP (tema 1.6.0). Crea y publica tus productos simples desde **Productos → Añadir nuevo**. El atributo **Origen** es una clasificación opcional y no interviene en la selección base de la portada ni de la tienda.
 
 ### Cómo se sincronizan la portada y la tienda
 
@@ -215,3 +215,12 @@ La portada consulta WooCommerce en cada carga y muestra la cuadrícula completa.
 En la versión anterior, solo la portada excluía los SKU de demostración. En el entorno de verificación, esto reprodujo una portada vacía y un catálogo con Coca-Cola y dos variedades de patatas de prueba. Los SKU que permitieron comprobarlo eran `LUNICA-DEMO-COLA`, `LUNICA-DEMO-PATATAS-AJI` y `LUNICA-DEMO-PATATAS-LIMA`. Se conservan las fichas anteriores y sus datos en WooCommerce.
 
 En XAMPP, abre la portada y **Productos** sin filtros tras sustituir el tema. Comprueba con un producto comercial publicado su SKU, la **Visibilidad en el catálogo**, el precio, la foto, las existencias y la categoría. Si tu instalación usa una caché de página completa, vacíala tras sustituir el tema. Si hubiese otra discrepancia, anota la versión del tema, las dos URL y el nombre, SKU, estado de publicación y visibilidad de la ficha afectada, junto con el ajuste **Ocultar los artículos agotados del catálogo**.
+
+
+### Navegación y filtros de la portada
+
+- **Todo el catálogo** enlaza con la tienda general. Las categorías principales con subcategorías se despliegan para mostrar sus enlaces. Puedes cerrar el menú con Escape o pulsando fuera.
+- **Compra por categorías** muestra las cuatro categorías principales cuando existen, con iconos y enlaces a sus archivos. La sección **Todos nuestros productos** abre con **Todos** seleccionado, muestra el total de coincidencias y conserva la cuadrícula completa en una sola página. Pulsa una categoría para incluir sus subcategorías. **Todos** vuelve al listado completo.
+- Despliega **Precio, disponibilidad y orden** para combinar los filtros. La portada y la tienda se ordenan de A a Z por defecto. Puedes elegir Z a A, precio ascendente o descendente, novedades y popularidad. WooCommerce calcula la popularidad a partir de sus ventas registradas.
+- Comprueba en la cabecera una búsqueda por nombre y otra por SKU. En la portada, las secciones de ofertas y destacados aparecen automáticamente cuando tienen productos publicados y visibles.
+- El tema utiliza las imágenes asignadas en WooCommerce. Las incidencias conocidas de las fuentes anteriores se detallan en [el informe de fotos](plugins/la-unica-fotos-catalogo/data/informe.csv). Comprueba las imágenes del catálogo manual en XAMPP.
