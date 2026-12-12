@@ -123,7 +123,7 @@ input, select, textarea { max-width: 100%; min-width: 0; }
 .home-section { margin-block-start: clamp(2rem, 6vw, 4.5rem); }
 .home-section h2 { margin: 0 0 1rem; }
 .empty-state { margin: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--light); color: var(--muted); }
-.category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .category-grid a { display: flex; align-items: center; gap: .75rem; padding: 1rem; min-height: 4.25rem; height: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--light); font-weight: 750; text-decoration: none; overflow-wrap: anywhere; }
 .category-grid a span:last-child { margin-inline-start: auto; }
 .category-grid img { width: 3rem; height: 3rem; border-radius: .5rem; object-fit: cover; }
@@ -202,6 +202,7 @@ input, select, textarea { max-width: 100%; min-width: 0; }
 .site-footer .attribution { grid-column: 1 / -1; max-width: none; margin: 0; padding-top: 1rem; border-top: 1px solid #ffffff4d; font-size: .875rem; }
 
 @media (max-width: 62rem) {
+	.category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.woocommerce ul.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -216,6 +217,10 @@ input, select, textarea { max-width: 100%; min-width: 0; }
 	.hero-image { width: min(100%, 28rem); margin-inline: auto; }
 	.woocommerce ul.products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.footer-content { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 34rem) {
+	.category-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 24rem) {

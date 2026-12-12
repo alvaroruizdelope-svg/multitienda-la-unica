@@ -206,11 +206,11 @@ Consulta el [informe de las 56 fotografías](plugins/la-unica-fotos-catalogo/dat
 
 **Todos nuestros productos**, justo debajo de **Compra por categorías**, muestra en una sola página todas las fichas publicadas y visibles en el catálogo, con el precio con IVA incluido y los controles de compra de WooCommerce. Las imágenes se cargan de forma diferida cuando WordPress considera que están fuera del área inicial. El buscador y los filtros siguen disponibles en el catálogo general.
 
-Para actualizar, sustituye la carpeta `wp-content/themes/multitienda-la-unica` por la carpeta interior del mismo nombre del ZIP (tema 1.5.5). Crea y publica tus productos simples desde **Productos → Añadir nuevo**. El atributo **Origen** es una clasificación opcional y no interviene en la selección base de la portada ni de la tienda.
+Para actualizar, sustituye la carpeta `wp-content/themes/multitienda-la-unica` por la carpeta interior del mismo nombre del ZIP (tema 1.5.6). Crea y publica tus productos simples desde **Productos → Añadir nuevo**. El atributo **Origen** es una clasificación opcional y no interviene en la selección base de la portada ni de la tienda.
 
 ### Cómo se sincronizan la portada y la tienda
 
-La portada consulta WooCommerce en cada carga y muestra la cuadrícula completa. La tienda usa el archivo nativo con su paginación, búsqueda y filtros. Las dos consultas respetan publicación, visibilidad, el ajuste para ocultar productos agotados y la exclusión común de los SKU `LUNICA-DEMO-…`. Las categorías y subcategorías proceden de WooCommerce. La portada presenta las categorías raíz, incluso si todavía están vacías, y cada enlace abre su archivo.
+La portada consulta WooCommerce en cada carga y muestra la cuadrícula completa. La tienda usa el archivo nativo con su paginación, búsqueda y filtros. Las dos consultas respetan publicación, visibilidad, el ajuste para ocultar productos agotados y la exclusión común de los SKU `LUNICA-DEMO-…`. Las categorías y subcategorías proceden de WooCommerce. La portada presenta las categorías raíz en orden alfabético. Alimentación, Aperitivos, Bebidas y Cuidado personal ocupan cuatro columnas en escritorio, dos en tableta y una en móvil. La portada, el menú del catálogo y el filtro de categorías omiten la categoría «Sin categorizar». WooCommerce conserva la categoría y las asignaciones existentes.
 
 En la versión anterior, solo la portada excluía los SKU de demostración. En el entorno de verificación, esto reprodujo una portada vacía y un catálogo con Coca-Cola y dos variedades de patatas de prueba. Los SKU que permitieron comprobarlo eran `LUNICA-DEMO-COLA`, `LUNICA-DEMO-PATATAS-AJI` y `LUNICA-DEMO-PATATAS-LIMA`. Se conservan las fichas anteriores y sus datos en WooCommerce.
 

@@ -7,14 +7,24 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$categories = wp_list_categories( array(
-	'taxonomy'     => 'product_cat',
-	'title_li'     => '',
-	'hide_empty'   => false,
-	'hierarchical' => true,
-	'show_option_none' => '',
-	'echo'         => false,
+// Una lista de inclusión conserva las subcategorías de un término oculto.
+$ids = get_terms( array(
+	'taxonomy'   => 'product_cat',
+	'fields'     => 'ids',
+	'hide_empty' => false,
+	'exclude'    => la_unica_hidden_category_ids(),
 ) );
+$categories = $ids && ! is_wp_error( $ids ) ? wp_list_categories( array(
+	'taxonomy'         => 'product_cat',
+	'title_li'         => '',
+	'hide_empty'       => false,
+	'include'          => $ids,
+	'orderby'          => 'name',
+	'order'            => 'ASC',
+	'hierarchical'     => true,
+	'show_option_none' => '',
+	'echo'             => false,
+) ) : '';
 ?>
 <details class="catalog-menu">
 	<summary>

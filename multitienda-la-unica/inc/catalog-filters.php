@@ -22,6 +22,20 @@ function la_unica_catalog_meta_query( $existing ) {
 }
 add_filter( 'woocommerce_product_query_meta_query', 'la_unica_catalog_meta_query', 30 );
 
+function la_unica_hidden_category_ids() {
+	static $ids;
+	if ( null === $ids ) {
+		$terms = get_terms( array(
+			'taxonomy'   => 'product_cat',
+			'name'       => array( 'Sin categorizar', 'Sin categoría', 'Uncategorized' ),
+			'fields'     => 'ids',
+			'hide_empty' => false,
+		) );
+		$ids = is_wp_error( $terms ) ? array() : $terms;
+	}
+	return $ids;
+}
+
 function la_unica_catalog_input( $key ) {
 	$value = $_GET[ $key ] ?? '';
 	return is_string( $value ) ? trim( wp_unslash( $value ) ) : '';

@@ -8,6 +8,9 @@
 			'taxonomy'   => 'product_cat',
 			'parent'     => 0,
 			'hide_empty' => false,
+			'exclude'    => la_unica_hidden_category_ids(),
+			'orderby'    => 'name',
+			'order'      => 'ASC',
 		) ) : array();
 		?>
 		<?php if ( ! is_wp_error( $categories ) && $categories ) : ?>
