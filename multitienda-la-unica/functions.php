@@ -163,13 +163,13 @@ function la_unica_product_availability() {
 		$availability = __( 'Disponible', 'multitienda-la-unica' );
 	}
 	printf( '<p class="product-availability">%s</p>', esc_html( $availability ) );
-	if ( is_array( get_query_var( 'la_unica_catalog' ) ) ) {
+	if ( is_array( get_query_var( 'la_unica_catalog' ) ) && has_term( 'colombia', 'pa_origen', $product->get_id() ) ) {
 		printf( '<p class="product-availability">%s</p>', esc_html__( 'Origen: Colombia', 'multitienda-la-unica' ) );
 	}
 }
 add_action( 'woocommerce_after_shop_loop_item_title', 'la_unica_product_availability', 15 );
 
-function la_unica_home_products( $type, $attributes, $empty_message ) {
+function la_unica_home_products( $type, $attributes, $empty_message, $show_tax_inclusive = false ) {
 	$show_empty = static function () use ( $empty_message ) {
 		echo '<p class="empty-state">' . esc_html( $empty_message ) . '</p>';
 	};
@@ -199,12 +199,19 @@ function la_unica_home_products( $type, $attributes, $empty_message ) {
 	}
 
 	$empty_hook = "woocommerce_shortcode_{$type}_loop_no_results";
+	$tax_inclusive = static fn() => 'incl';
 	add_action( $empty_hook, $show_empty );
+	if ( $show_tax_inclusive ) {
+		add_filter( 'pre_option_woocommerce_tax_display_shop', $tax_inclusive, 100 );
+	}
 	try {
 		// WooCommerce genera las tarjetas, los precios y los enlaces de compra.
 		echo $products->get_content(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	} finally {
 		remove_action( $empty_hook, $show_empty );
+		if ( $show_tax_inclusive ) {
+			remove_filter( 'pre_option_woocommerce_tax_display_shop', $tax_inclusive, 100 );
+		}
 	}
 }
 
