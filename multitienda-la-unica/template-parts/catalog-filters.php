@@ -22,8 +22,6 @@ if ( $term instanceof WP_Term ) {
 	}
 }
 
-$category_ids = la_unica_colombian_category_ids();
-
 $route = array();
 if ( is_search() ) {
 	$target = home_url( '/' );
@@ -53,22 +51,17 @@ if ( '1' === la_unica_catalog_input( 'la_unica_ofertas' ) && is_shop() && ! is_s
 
 			<label for="lu-category"><?php esc_html_e( 'Categoría', 'multitienda-la-unica' ); ?></label>
 			<?php
-			if ( $category_ids ) {
-				wp_dropdown_categories( array(
-					'taxonomy'        => 'product_cat',
-					'name'            => 'lu_categoria',
-					'id'              => 'lu-category',
-					'hide_empty'      => false,
-					'include'         => $category_ids,
-					'hierarchical'    => true,
-					'value_field'     => 'slug',
-					'selected'        => $filters['lu_categoria'],
-					'show_option_all' => __( 'Todas las categorías', 'multitienda-la-unica' ),
-					'hide_if_empty'   => false,
-				) );
-			} else {
-				echo '<select id="lu-category" disabled><option>' . esc_html__( 'Todas las categorías', 'multitienda-la-unica' ) . '</option></select>';
-			}
+			wp_dropdown_categories( array(
+				'taxonomy'        => 'product_cat',
+				'name'            => 'lu_categoria',
+				'id'              => 'lu-category',
+				'hide_empty'      => false,
+				'hierarchical'    => true,
+				'value_field'     => 'slug',
+				'selected'        => $filters['lu_categoria'],
+				'show_option_all' => __( 'Todas las categorías', 'multitienda-la-unica' ),
+				'hide_if_empty'   => false,
+			) );
 			?>
 
 			<fieldset class="catalog-price-range">

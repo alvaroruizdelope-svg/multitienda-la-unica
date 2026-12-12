@@ -4,13 +4,10 @@
 	<section class="home-section" aria-labelledby="categories-heading">
 		<h2 id="categories-heading"><?php esc_html_e( 'Compra por categorías', 'multitienda-la-unica' ); ?></h2>
 		<?php
-		$category_ids = taxonomy_exists( 'product_cat' ) && function_exists( 'WC' ) ? la_unica_colombian_category_ids() : array();
-		$categories = $category_ids ? get_terms( array(
-			'taxonomy' => 'product_cat',
-			'parent' => 0,
-			'include' => $category_ids,
+		$categories = taxonomy_exists( 'product_cat' ) ? get_terms( array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => 0,
 			'hide_empty' => false,
-			'exclude' => array( (int) get_option( 'default_product_cat' ) ),
 		) ) : array();
 		?>
 		<?php if ( ! is_wp_error( $categories ) && $categories ) : ?>
@@ -36,7 +33,7 @@
 	</section>
 	<section class="home-section" aria-labelledby="all-products-heading">
 		<h2 id="all-products-heading"><?php esc_html_e( 'Todos nuestros productos', 'multitienda-la-unica' ); ?></h2>
-		<?php la_unica_home_products( 'products', array( 'limit' => -1, 'paginate' => false ), __( 'El catálogo estará disponible cuando se publiquen los productos.', 'multitienda-la-unica' ), true ); ?>
+		<?php la_unica_home_products( 'products', array( 'limit' => -1, 'paginate' => false, 'cache' => false ), __( 'El catálogo estará disponible cuando se publiquen los productos.', 'multitienda-la-unica' ), true ); ?>
 	</section>
 	<section id="ofertas" class="home-section" aria-labelledby="offers-heading">
 		<h2 id="offers-heading"><?php esc_html_e( 'Ofertas destacadas', 'multitienda-la-unica' ); ?></h2>

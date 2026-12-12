@@ -7,6 +7,21 @@
 
 defined( 'ABSPATH' ) || exit;
 
+function la_unica_catalog_meta_query( $existing ) {
+	$meta = array( 'relation' => 'AND' );
+	if ( $existing ) {
+		$meta[] = $existing;
+	}
+	// WooCommerce usa este filtro en el archivo principal y en sus shortcodes.
+	$meta[] = array(
+		'relation' => 'OR',
+		array( 'key' => '_sku', 'compare' => 'NOT EXISTS' ),
+		array( 'key' => '_sku', 'value' => '^LUNICA-DEMO-', 'compare' => 'NOT REGEXP' ),
+	);
+	return $meta;
+}
+add_filter( 'woocommerce_product_query_meta_query', 'la_unica_catalog_meta_query', 30 );
+
 function la_unica_catalog_input( $key ) {
 	$value = $_GET[ $key ] ?? '';
 	return is_string( $value ) ? trim( wp_unslash( $value ) ) : '';

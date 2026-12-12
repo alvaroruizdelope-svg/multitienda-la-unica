@@ -169,7 +169,7 @@ function la_unica_product_availability() {
 }
 add_action( 'woocommerce_after_shop_loop_item_title', 'la_unica_product_availability', 15 );
 
-function la_unica_home_products( $type, $attributes, $empty_message, $show_tax_inclusive = false ) {
+function la_unica_home_products( $type, $attributes, $empty_message, $full_grid = false ) {
 	$show_empty = static function () use ( $empty_message ) {
 		echo '<p class="empty-state">' . esc_html( $empty_message ) . '</p>';
 	};
@@ -178,39 +178,31 @@ function la_unica_home_products( $type, $attributes, $empty_message, $show_tax_i
 		return;
 	}
 
-	$exclude_demo = static function ( $query ) {
-		$meta = array( 'relation' => 'AND' );
-		if ( ! empty( $query['meta_query'] ) ) {
-			$meta[] = $query['meta_query'];
-		}
-		$meta[] = array(
-			'relation' => 'OR',
-			array( 'key' => '_sku', 'compare' => 'NOT EXISTS' ),
-			array( 'key' => '_sku', 'value' => 'LUNICA-DEMO-', 'compare' => 'NOT LIKE' ),
-		);
-		$query['meta_query'] = $meta;
-		return $query;
-	};
-	add_filter( 'woocommerce_shortcode_products_query', $exclude_demo );
-	try {
-		$products = new WC_Shortcode_Products( array_merge( array( 'limit' => 4, 'columns' => 4 ), $attributes ), $type );
-	} finally {
-		remove_filter( 'woocommerce_shortcode_products_query', $exclude_demo );
-	}
+	$products = new WC_Shortcode_Products( array_merge( array( 'limit' => 4, 'columns' => 4 ), $attributes ), $type );
 
 	$empty_hook = "woocommerce_shortcode_{$type}_loop_no_results";
 	$tax_inclusive = static fn() => 'incl';
+	$lazy_thumbnail = static function ( $attrs, $attachment, $size ) {
+		if ( 'woocommerce_thumbnail' === $size ) {
+			// El carrusel y las categorías preceden a la cuadrícula.
+			$attrs['loading'] = 'lazy';
+			unset( $attrs['fetchpriority'] );
+		}
+		return $attrs;
+	};
 	add_action( $empty_hook, $show_empty );
-	if ( $show_tax_inclusive ) {
+	if ( $full_grid ) {
 		add_filter( 'pre_option_woocommerce_tax_display_shop', $tax_inclusive, 100 );
+		add_filter( 'wp_get_attachment_image_attributes', $lazy_thumbnail, 10, 3 );
 	}
 	try {
 		// WooCommerce genera las tarjetas, los precios y los enlaces de compra.
 		echo $products->get_content(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	} finally {
 		remove_action( $empty_hook, $show_empty );
-		if ( $show_tax_inclusive ) {
+		if ( $full_grid ) {
 			remove_filter( 'pre_option_woocommerce_tax_display_shop', $tax_inclusive, 100 );
+			remove_filter( 'wp_get_attachment_image_attributes', $lazy_thumbnail );
 		}
 	}
 }
@@ -249,7 +241,6 @@ function la_unica_origin_links() {
 
 require_once get_theme_file_path( '/inc/contact.php' );
 require_once get_theme_file_path( '/inc/catalog-filters.php' );
-require_once get_theme_file_path( '/inc/colombian-catalog.php' );
 
 function la_unica_catalog_offers( $query ) {
 	if ( ! is_shop() || '1' !== ( $_GET['la_unica_ofertas'] ?? '' ) ) {
