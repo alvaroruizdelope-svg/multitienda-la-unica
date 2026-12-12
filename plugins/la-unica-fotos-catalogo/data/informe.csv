@@ -1,0 +1,57 @@
+﻿Fila;SKU;SKU familia;Producto;Archivo original;Ancho original;Alto original;Ancho útil;Alto útil;Resolución;Bytes original;Bytes WebP
+3;LUNICA-REAL-003;LUNICA-REAL-G-CHOCLITOS;Choclitos grandes;03-choclitos-grandes.png;121;102;85;100;Crítica (<200 px de contenido);23239;34000
+4;LUNICA-REAL-004;LUNICA-REAL-G-CHOCLITOS;Choclitos pequeños;04-choclitos-pequenos.png;320;320;288;320;Baja (200–399 px de contenido);222638;79360
+5;LUNICA-REAL-005;LUNICA-REAL-G-RIZADAS;Rizadas limón;05-rizadas-limon.png;480;480;305;433;Limitada (<716 px de contenido);317517;71036
+6;LUNICA-REAL-006;LUNICA-REAL-G-RIZADAS;Rizadas pollo;06-rizadas-pollo.png;407;480;244;366;Baja (200–399 px de contenido);198191;68986
+7;LUNICA-REAL-007;LUNICA-REAL-G-MARGARITA;Margarita de limon ;07-margarita-de-limon.png;480;480;270;390;Baja (200–399 px de contenido);254761;50510
+8;LUNICA-REAL-008;LUNICA-REAL-G-MARGARITA;Margaritas de pollo ;08-margaritas-de-pollo.png;480;480;269;392;Baja (200–399 px de contenido);261342;50750
+9;LUNICA-REAL-009;;Cheesetris pequeños;09-cheesetris-pequenos.png;480;480;270;360;Baja (200–399 px de contenido);234115;54962
+10;LUNICA-REAL-010;;Besitos;10-besitos.png;480;480;283;356;Baja (200–399 px de contenido);260161;69430
+11;LUNICA-REAL-011;;Rosquillas caleñas;11-rosquillas-calenas.png;480;480;283;416;Limitada (<716 px de contenido);268449;76358
+12;LUNICA-REAL-012;;Rosquillas largas;12-rosquillas-largas.png;480;480;153;423;Limitada (<716 px de contenido);157045;35332
+13;LUNICA-REAL-013;LUNICA-REAL-G-DE-TODITO;De todito pequeño - Mix;13-de-todito-pequeno-mix.png;480;480;312;467;Limitada (<716 px de contenido);346722;64900
+14;LUNICA-REAL-014;LUNICA-REAL-G-FESTIVAL;Galletas festival - Vainilla;14-galletas-festival-vainilla.png;480;480;478;299;Limitada (<716 px de contenido);372648;78312
+15;LUNICA-REAL-015;LUNICA-REAL-G-POSTOBON;Postobon grande - Colombiana;15-postobon-grande-colombiana.png;318;480;138;439;Limitada (<716 px de contenido);137537;26968
+16;LUNICA-REAL-016;LUNICA-REAL-G-POSTOBON;Postobon pequeño - Manzana;16-postobon-pequeno-manzana.png;480;480;124;409;Limitada (<716 px de contenido);128581;26326
+17;LUNICA-REAL-017;LUNICA-REAL-G-HITS;Hits pequeño mango;17-hits-pequeno-mango.png;480;480;136;420;Limitada (<716 px de contenido);130091;33226
+18;LUNICA-REAL-018;LUNICA-REAL-G-HITS;Hits pequeño lulo;18-hits-pequeno-lulo.png;480;480;150;434;Limitada (<716 px de contenido);152474;25436
+19;LUNICA-REAL-019;LUNICA-REAL-G-HITS;Hit lulo grande;19-hit-lulo-grande.png;480;480;166;436;Limitada (<716 px de contenido);196315;40864
+20;LUNICA-REAL-020;LUNICA-REAL-G-PONY-MALTA;Pony malta lata;20-pony-malta-lata.png;480;480;240;433;Limitada (<716 px de contenido);295985;55498
+21;LUNICA-REAL-021;LUNICA-REAL-G-PONY-MALTA;Pony malta botella;21-pony-malta-botella.png;480;480;125;480;Limitada (<716 px de contenido);123291;24488
+22;LUNICA-REAL-022;LUNICA-REAL-G-PONY-MALTA;Pony malta litro;22-pony-malta-litro.png;480;480;130;454;Limitada (<716 px de contenido);162840;37298
+23;LUNICA-REAL-023;LUNICA-REAL-G-AMOR;Galletas amor - Vainilla;23-galletas-amor-vainilla.png;480;480;469;270;Limitada (<716 px de contenido);263460;51006
+24;LUNICA-REAL-024;;Ducales;24-ducales.png;480;480;399;218;Baja (200–399 px de contenido);219451;53510
+25;LUNICA-REAL-025;;Saltin Noel;25-saltin-noel.png;480;480;447;159;Limitada (<716 px de contenido);193586;38758
+26;LUNICA-REAL-026;;Tostados;26-tostados.png;480;480;480;455;Limitada (<716 px de contenido);372067;74636
+27;LUNICA-REAL-027;LUNICA-REAL-G-TORTOLINES;Tortolines - Limón;27-tortolines-limon.png;368;480;320;451;Limitada (<716 px de contenido);290475;55734
+28;LUNICA-REAL-028;LUNICA-REAL-G-HARINA-PAN;Harina pan amarilla;28-harina-pan-amarilla.png;480;480;247;452;Limitada (<716 px de contenido);279960;50270
+29;LUNICA-REAL-029;LUNICA-REAL-G-HARINA-PAN;Harina pan blanca;29-harina-pan-blanca.png;480;480;237;439;Limitada (<716 px de contenido);204926;46766
+30;LUNICA-REAL-030;;Harina de cholo;30-harina-de-cholo.png;480;480;283;454;Limitada (<716 px de contenido);328683;75282
+31;LUNICA-REAL-031;;Pandebono;31-pandebono.png;225;480;193;445;Limitada (<716 px de contenido);143629;29456
+32;LUNICA-REAL-032;;Buñuelo;32-bunuelo.png;225;480;192;445;Limitada (<716 px de contenido);137506;31566
+33;LUNICA-REAL-033;LUNICA-REAL-G-ALMIDON-YUCA;Almidón de yuca agrio;33-almidon-de-yuca-agrio.png;480;480;297;458;Limitada (<716 px de contenido);175602;39610
+34;LUNICA-REAL-034;LUNICA-REAL-G-ALMIDON-YUCA;Almidón de yuca normal;34-almidon-de-yuca-normal.png;447;447;184;352;Baja (200–399 px de contenido);111913;33198
+35;LUNICA-REAL-035;;Panela;35-panela.png;447;447;192;376;Baja (200–399 px de contenido);197786;50198
+36;LUNICA-REAL-036;;Acondicionador Antifrizz y Fortalecedor de Cebolla y Péptidos Milagros - 450 ml;36-acondicionador-antifrizz-y-fortalecedor-de-cebolla-y-peptidos-milagros-450-ml.png;150;142;148;142;Crítica (<200 px de contenido);11110;7538
+37;LUNICA-REAL-037;LUNICA-REAL-G-MILAGROS-BIO;Tratamiento Bio-Repolarizador Capilar Milagros - 450 ml;37-tratamiento-bio-repolarizador-capilar-milagros-450-ml.png;146;150;146;150;Crítica (<200 px de contenido);10947;7230
+38;LUNICA-REAL-038;;Shampoo Bio-repolarizador - 450ml;38-shampoo-bio-repolarizador-450ml.png;150;136;55;127;Crítica (<200 px de contenido);12487;8382
+39;LUNICA-REAL-039;;Shampoo Crecimiento con Extracto de Cebolla y Péptidos Milagros - 450 ml;39-shampoo-crecimiento-con-extracto-de-cebolla-y-peptidos-milagros-450-ml.png;146;150;146;150;Crítica (<200 px de contenido);30134;18996
+40;LUNICA-REAL-040;LUNICA-REAL-G-MILAGROS-BIO;Doypack Bio Repolarizador Capilar Milagros - 100 g;40-doypack-bio-repolarizador-capilar-milagros-100-g.png;150;124;150;124;Crítica (<200 px de contenido);19167;16570
+41;LUNICA-REAL-041;LUNICA-REAL-G-MILAGRO-HERBAL;Doypack Acondicionador Milagro Herbal - 100 g;41-doypack-acondicionador-milagro-herbal-100-g.png;150;114;150;114;Crítica (<200 px de contenido);17483;13908
+42;LUNICA-REAL-042;;Mascarilla Professional Reparación Intensiva Milagros - 450 ml;42-mascarilla-professional-reparacion-intensiva-milagros-450-ml.png;150;144;150;144;Crítica (<200 px de contenido);25397;13066
+43;LUNICA-REAL-043;LUNICA-REAL-G-MILAGRO-HERBAL;Acondicionador Milagro Herbal - 450 ml;43-acondicionador-milagro-herbal-450-ml.png;150;150;148;150;Crítica (<200 px de contenido);12049;7388
+44;LUNICA-REAL-044;;Shampoo Professional Reparación Intensiva Milagros - 300 ml;44-shampoo-professional-reparacion-intensiva-milagros-300-ml.png;150;150;149;149;Crítica (<200 px de contenido);16456;9010
+45;LUNICA-REAL-045;LUNICA-REAL-G-DE-TODITO;De todito pequeño - BBQ;45-de-todito-pequeno-bbq.png;480;480;360;474;Limitada (<716 px de contenido);419060;67600
+46;LUNICA-REAL-046;LUNICA-REAL-G-DE-TODITO;De todito pequeño - Limón;46-de-todito-pequeno-limon.png;480;480;318;446;Limitada (<716 px de contenido);378324;81264
+47;LUNICA-REAL-047;LUNICA-REAL-G-FESTIVAL;Galletas festival - Chocolate;47-galletas-festival-chocolate.png;480;480;459;289;Limitada (<716 px de contenido);299046;72536
+48;LUNICA-REAL-048;LUNICA-REAL-G-FESTIVAL;Galletas festival - Coco;48-galletas-festival-coco.png;480;480;480;285;Limitada (<716 px de contenido);276470;54656
+49;LUNICA-REAL-049;LUNICA-REAL-G-FESTIVAL;Galletas festival - Fresa;49-galletas-festival-fresa.png;480;480;412;267;Limitada (<716 px de contenido);224791;56962
+50;LUNICA-REAL-050;LUNICA-REAL-G-FESTIVAL;Galletas festival - Limón;50-galletas-festival-limon.png;480;480;441;277;Limitada (<716 px de contenido);286582;64204
+51;LUNICA-REAL-051;LUNICA-REAL-G-POSTOBON;Postobon grande - Uva;51-postobon-grande-uva.png;480;480;137;473;Limitada (<716 px de contenido);147131;26070
+52;LUNICA-REAL-052;LUNICA-REAL-G-POSTOBON;Postobon grande - Manzana;52-postobon-grande-manzana.png;480;480;134;456;Limitada (<716 px de contenido);125756;20066
+53;LUNICA-REAL-053;LUNICA-REAL-G-POSTOBON;Postobon pequeño - Uva;53-postobon-pequeno-uva.png;480;480;133;451;Limitada (<716 px de contenido);134042;35546
+54;LUNICA-REAL-054;LUNICA-REAL-G-AMOR;Galletas amor - Limón;54-galletas-amor-limon.png;480;480;395;251;Baja (200–399 px de contenido);266525;61250
+55;LUNICA-REAL-055;LUNICA-REAL-G-AMOR;Galletas amor - Fresa;55-galletas-amor-fresa.png;480;480;270;413;Limitada (<716 px de contenido);277069;52372
+56;LUNICA-REAL-056;LUNICA-REAL-G-AMOR;Galletas amor - Chocolate;56-galletas-amor-chocolate.png;480;480;477;264;Limitada (<716 px de contenido);311503;64414
+57;LUNICA-REAL-057;LUNICA-REAL-G-TORTOLINES;Tortolines - Dulces;57-tortolines-dulces.png;479;480;447;434;Limitada (<716 px de contenido);357532;73478
+58;LUNICA-REAL-058;LUNICA-REAL-G-TORTOLINES;Tortolines - Picantes;58-tortolines-picantes.png;479;480;469;436;Limitada (<716 px de contenido);364047;72470

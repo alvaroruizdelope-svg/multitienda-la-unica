@@ -1,0 +1,646 @@
+[
+  {
+    "sku": "LUNICA-REAL-G-CHOCLITOS",
+    "name": "Choclitos",
+    "kind": "variable",
+    "parent": "",
+    "row": 3,
+    "file": "03.webp",
+    "sha256": "2275f44c6712fa591910f612143043cb73e084dbe841ca05678205d42824573a",
+    "cover": "LUNICA-REAL-003"
+  },
+  {
+    "sku": "LUNICA-REAL-003",
+    "name": "Choclitos grandes",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-CHOCLITOS",
+    "row": 3,
+    "file": "03.webp",
+    "sha256": "2275f44c6712fa591910f612143043cb73e084dbe841ca05678205d42824573a"
+  },
+  {
+    "sku": "LUNICA-REAL-004",
+    "name": "Choclitos pequeños",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-CHOCLITOS",
+    "row": 4,
+    "file": "04.webp",
+    "sha256": "76c8e4693c25ec039332cc07de1ed4a9333a3222f1605be144fef2c1436c1261"
+  },
+  {
+    "sku": "LUNICA-REAL-G-RIZADAS",
+    "name": "Rizadas",
+    "kind": "variable",
+    "parent": "",
+    "row": 5,
+    "file": "05.webp",
+    "sha256": "ceb845f32bdba8c2398520853cc4c54972ec62c630065e1ee20b131222dc4d0b",
+    "cover": "LUNICA-REAL-005"
+  },
+  {
+    "sku": "LUNICA-REAL-005",
+    "name": "Rizadas limón",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-RIZADAS",
+    "row": 5,
+    "file": "05.webp",
+    "sha256": "ceb845f32bdba8c2398520853cc4c54972ec62c630065e1ee20b131222dc4d0b"
+  },
+  {
+    "sku": "LUNICA-REAL-006",
+    "name": "Rizadas pollo",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-RIZADAS",
+    "row": 6,
+    "file": "06.webp",
+    "sha256": "364d0e3440e308bda36398a34caa3af9b568dbdf5c000534431abc5abf47a392"
+  },
+  {
+    "sku": "LUNICA-REAL-G-MARGARITA",
+    "name": "Margarita",
+    "kind": "variable",
+    "parent": "",
+    "row": 7,
+    "file": "07.webp",
+    "sha256": "639cd039eb7be358748222bede5e128f15a880dde395d59e60a2d3adc8b1221a",
+    "cover": "LUNICA-REAL-007"
+  },
+  {
+    "sku": "LUNICA-REAL-007",
+    "name": "Margarita de limon ",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-MARGARITA",
+    "row": 7,
+    "file": "07.webp",
+    "sha256": "639cd039eb7be358748222bede5e128f15a880dde395d59e60a2d3adc8b1221a"
+  },
+  {
+    "sku": "LUNICA-REAL-008",
+    "name": "Margaritas de pollo ",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-MARGARITA",
+    "row": 8,
+    "file": "08.webp",
+    "sha256": "e36613b6575c309ced661e294ef6dc05cdf0fccb1f3602e5ce74fe952b7978b6"
+  },
+  {
+    "sku": "LUNICA-REAL-009",
+    "name": "Cheesetris pequeños",
+    "kind": "simple",
+    "parent": "",
+    "row": 9,
+    "file": "09.webp",
+    "sha256": "5d37e4b5091cd1d54fcd2ced1c9cc359875748a6b7cde35ad391676fadf94dce"
+  },
+  {
+    "sku": "LUNICA-REAL-010",
+    "name": "Besitos",
+    "kind": "simple",
+    "parent": "",
+    "row": 10,
+    "file": "10.webp",
+    "sha256": "72cf1e60088747e8ebf0dedfeeb0d06376655aa93347efabf4a45f5a504435c2"
+  },
+  {
+    "sku": "LUNICA-REAL-011",
+    "name": "Rosquillas caleñas",
+    "kind": "simple",
+    "parent": "",
+    "row": 11,
+    "file": "11.webp",
+    "sha256": "85df44b4c28dca57eac8a083aadec6a176c9c800853dfd56b7b1c8335be9e3d2"
+  },
+  {
+    "sku": "LUNICA-REAL-012",
+    "name": "Rosquillas largas",
+    "kind": "simple",
+    "parent": "",
+    "row": 12,
+    "file": "12.webp",
+    "sha256": "e79fc0f5fe01b106599367a15f9bb8f3a040584b6faf98cbdf24f51849d91382"
+  },
+  {
+    "sku": "LUNICA-REAL-G-DE-TODITO",
+    "name": "De todito pequeño",
+    "kind": "variable",
+    "parent": "",
+    "row": 13,
+    "file": "13.webp",
+    "sha256": "6739326b36ca7f72595f63a251573c0d9511aa5caed19fe582dcb9a47a4799cc",
+    "cover": "LUNICA-REAL-013"
+  },
+  {
+    "sku": "LUNICA-REAL-013",
+    "name": "De todito pequeño - Mix",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-DE-TODITO",
+    "row": 13,
+    "file": "13.webp",
+    "sha256": "6739326b36ca7f72595f63a251573c0d9511aa5caed19fe582dcb9a47a4799cc"
+  },
+  {
+    "sku": "LUNICA-REAL-G-FESTIVAL",
+    "name": "Galletas festival",
+    "kind": "variable",
+    "parent": "",
+    "row": 14,
+    "file": "14.webp",
+    "sha256": "f7aeba0f862ae62455d11421e294c3bc48f47c2b9eb5ec6f42eebe081c87c49d",
+    "cover": "LUNICA-REAL-014"
+  },
+  {
+    "sku": "LUNICA-REAL-014",
+    "name": "Galletas festival - Vainilla",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-FESTIVAL",
+    "row": 14,
+    "file": "14.webp",
+    "sha256": "f7aeba0f862ae62455d11421e294c3bc48f47c2b9eb5ec6f42eebe081c87c49d"
+  },
+  {
+    "sku": "LUNICA-REAL-G-POSTOBON",
+    "name": "Postobon",
+    "kind": "variable",
+    "parent": "",
+    "row": 15,
+    "file": "15.webp",
+    "sha256": "a868b0d921361ca2c467e56defa37f5331fdfef1929f517f9217e47f96b579a5",
+    "cover": "LUNICA-REAL-015"
+  },
+  {
+    "sku": "LUNICA-REAL-015",
+    "name": "Postobon grande - Colombiana",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-POSTOBON",
+    "row": 15,
+    "file": "15.webp",
+    "sha256": "a868b0d921361ca2c467e56defa37f5331fdfef1929f517f9217e47f96b579a5"
+  },
+  {
+    "sku": "LUNICA-REAL-016",
+    "name": "Postobon pequeño - Manzana",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-POSTOBON",
+    "row": 16,
+    "file": "16.webp",
+    "sha256": "c8f0eb232eb7fd7d32d2d9a3fe80b1bd62b38c366159ea7ad050d5f256275ff9"
+  },
+  {
+    "sku": "LUNICA-REAL-G-HITS",
+    "name": "Hits",
+    "kind": "variable",
+    "parent": "",
+    "row": 17,
+    "file": "17.webp",
+    "sha256": "c68f8562eb73cb6b004a3481d2ca821e46fa8b47cefb6e390cc6b9d90dac06a7",
+    "cover": "LUNICA-REAL-017"
+  },
+  {
+    "sku": "LUNICA-REAL-017",
+    "name": "Hits pequeño mango",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-HITS",
+    "row": 17,
+    "file": "17.webp",
+    "sha256": "c68f8562eb73cb6b004a3481d2ca821e46fa8b47cefb6e390cc6b9d90dac06a7"
+  },
+  {
+    "sku": "LUNICA-REAL-018",
+    "name": "Hits pequeño lulo",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-HITS",
+    "row": 18,
+    "file": "18.webp",
+    "sha256": "a1161ffa869ee355fae07b253f2f5c202021b592defda422a0fd353d338aa2b7"
+  },
+  {
+    "sku": "LUNICA-REAL-019",
+    "name": "Hit lulo grande",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-HITS",
+    "row": 19,
+    "file": "19.webp",
+    "sha256": "335b30e383564a8f75dc6cf809f94efac51640ddc9d3836e029fe6d08e5433cc"
+  },
+  {
+    "sku": "LUNICA-REAL-G-PONY-MALTA",
+    "name": "Pony malta",
+    "kind": "variable",
+    "parent": "",
+    "row": 20,
+    "file": "20.webp",
+    "sha256": "6f0654be172e8b03d9a8e884ff5320a3753c8bb2187fd614d0598bad9c977b8b",
+    "cover": "LUNICA-REAL-020"
+  },
+  {
+    "sku": "LUNICA-REAL-020",
+    "name": "Pony malta lata",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-PONY-MALTA",
+    "row": 20,
+    "file": "20.webp",
+    "sha256": "6f0654be172e8b03d9a8e884ff5320a3753c8bb2187fd614d0598bad9c977b8b"
+  },
+  {
+    "sku": "LUNICA-REAL-021",
+    "name": "Pony malta botella",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-PONY-MALTA",
+    "row": 21,
+    "file": "21.webp",
+    "sha256": "2201902d8e243efe7f7d208c237c2b2a9fecb4f6198c40fe227aacdff42d10d1"
+  },
+  {
+    "sku": "LUNICA-REAL-022",
+    "name": "Pony malta litro",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-PONY-MALTA",
+    "row": 22,
+    "file": "22.webp",
+    "sha256": "630272815dc6eb7c2cb83f203fd5041af7219869eeba92e47c8f5b69f6d3fcaa"
+  },
+  {
+    "sku": "LUNICA-REAL-G-AMOR",
+    "name": "Galletas amor",
+    "kind": "variable",
+    "parent": "",
+    "row": 23,
+    "file": "23.webp",
+    "sha256": "bf2753fbb525713c1beeda7ae654b5f5173ba6d7042c6395db397aef071ed1eb",
+    "cover": "LUNICA-REAL-023"
+  },
+  {
+    "sku": "LUNICA-REAL-023",
+    "name": "Galletas amor - Vainilla",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-AMOR",
+    "row": 23,
+    "file": "23.webp",
+    "sha256": "bf2753fbb525713c1beeda7ae654b5f5173ba6d7042c6395db397aef071ed1eb"
+  },
+  {
+    "sku": "LUNICA-REAL-024",
+    "name": "Ducales",
+    "kind": "simple",
+    "parent": "",
+    "row": 24,
+    "file": "24.webp",
+    "sha256": "bde0a12fd179b0ad0a6e1179077b187cf13ad718cd6454a0e8cd2b498d0d224e"
+  },
+  {
+    "sku": "LUNICA-REAL-025",
+    "name": "Saltin Noel",
+    "kind": "simple",
+    "parent": "",
+    "row": 25,
+    "file": "25.webp",
+    "sha256": "d0ec74500e1f4aad357373369b02d3963e049fa2da399314d670d61ba1ed4936"
+  },
+  {
+    "sku": "LUNICA-REAL-026",
+    "name": "Tostados",
+    "kind": "simple",
+    "parent": "",
+    "row": 26,
+    "file": "26.webp",
+    "sha256": "857a2d35065d76bf4ee6258dc61d71ec3a42ece0316f0be5e9fb5caa72180a05"
+  },
+  {
+    "sku": "LUNICA-REAL-G-TORTOLINES",
+    "name": "Tortolines",
+    "kind": "variable",
+    "parent": "",
+    "row": 27,
+    "file": "27.webp",
+    "sha256": "ac301c1dd4f98954221556f182b61dcdf16f263d8ac0128d4f9c7482305e0bb1",
+    "cover": "LUNICA-REAL-027"
+  },
+  {
+    "sku": "LUNICA-REAL-027",
+    "name": "Tortolines - Limón",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-TORTOLINES",
+    "row": 27,
+    "file": "27.webp",
+    "sha256": "ac301c1dd4f98954221556f182b61dcdf16f263d8ac0128d4f9c7482305e0bb1"
+  },
+  {
+    "sku": "LUNICA-REAL-G-HARINA-PAN",
+    "name": "Harina pan",
+    "kind": "variable",
+    "parent": "",
+    "row": 28,
+    "file": "28.webp",
+    "sha256": "f94d66f7da974884a9c6557b8a216a1c1a57a44ac9c1bfe4220d553076b96e23",
+    "cover": "LUNICA-REAL-028"
+  },
+  {
+    "sku": "LUNICA-REAL-028",
+    "name": "Harina pan amarilla",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-HARINA-PAN",
+    "row": 28,
+    "file": "28.webp",
+    "sha256": "f94d66f7da974884a9c6557b8a216a1c1a57a44ac9c1bfe4220d553076b96e23"
+  },
+  {
+    "sku": "LUNICA-REAL-029",
+    "name": "Harina pan blanca",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-HARINA-PAN",
+    "row": 29,
+    "file": "29.webp",
+    "sha256": "242027e0d3761e771e006aeb140846f8e3729fbe64acf423c5ac1eab86836040"
+  },
+  {
+    "sku": "LUNICA-REAL-030",
+    "name": "Harina de cholo",
+    "kind": "simple",
+    "parent": "",
+    "row": 30,
+    "file": "30.webp",
+    "sha256": "7760edfd4a8ff9bb89cdb56b9ca9d1c72c9b5adc96e8e979ac37e6bd92051a4c"
+  },
+  {
+    "sku": "LUNICA-REAL-031",
+    "name": "Pandebono",
+    "kind": "simple",
+    "parent": "",
+    "row": 31,
+    "file": "31.webp",
+    "sha256": "03409e97528fd373e7137344e817e916af82a5ba86daeb0dedbc14f5fb2ca320"
+  },
+  {
+    "sku": "LUNICA-REAL-032",
+    "name": "Buñuelo",
+    "kind": "simple",
+    "parent": "",
+    "row": 32,
+    "file": "32.webp",
+    "sha256": "3a9643a5c973a84fa4cbb530195a7404da78da2d6bbd2f1d95a6868ebf3cf12b"
+  },
+  {
+    "sku": "LUNICA-REAL-G-ALMIDON-YUCA",
+    "name": "Almidón de yuca",
+    "kind": "variable",
+    "parent": "",
+    "row": 33,
+    "file": "33.webp",
+    "sha256": "2690e9b333275bcef6b331955d2f8476f49bb72f1cb826f76b2cd58a107c0513",
+    "cover": "LUNICA-REAL-033"
+  },
+  {
+    "sku": "LUNICA-REAL-033",
+    "name": "Almidón de yuca agrio",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-ALMIDON-YUCA",
+    "row": 33,
+    "file": "33.webp",
+    "sha256": "2690e9b333275bcef6b331955d2f8476f49bb72f1cb826f76b2cd58a107c0513"
+  },
+  {
+    "sku": "LUNICA-REAL-034",
+    "name": "Almidón de yuca normal",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-ALMIDON-YUCA",
+    "row": 34,
+    "file": "34.webp",
+    "sha256": "930cfffc8a81da1e0a11f5bacd0a85e768d6e72f2d18fc808ad587d328a29bdb"
+  },
+  {
+    "sku": "LUNICA-REAL-035",
+    "name": "Panela",
+    "kind": "simple",
+    "parent": "",
+    "row": 35,
+    "file": "35.webp",
+    "sha256": "60899e4060933dd1f8c8f4a7639662e4195ca3924be282dd22f38d264e8b8809"
+  },
+  {
+    "sku": "LUNICA-REAL-036",
+    "name": "Acondicionador Antifrizz y Fortalecedor de Cebolla y Péptidos Milagros - 450 ml",
+    "kind": "simple",
+    "parent": "",
+    "row": 36,
+    "file": "36.webp",
+    "sha256": "b8215ff692e900b3d94ec19354142d525bef7541b958615a09a24113831d995a"
+  },
+  {
+    "sku": "LUNICA-REAL-G-MILAGROS-BIO",
+    "name": "Tratamiento Bio-Repolarizador Capilar Milagros",
+    "kind": "variable",
+    "parent": "",
+    "row": 37,
+    "file": "37.webp",
+    "sha256": "a27cc44a0ac884938227091b4b7c2caa9924368ac12430bd85f4b5a6cfc99927",
+    "cover": "LUNICA-REAL-037"
+  },
+  {
+    "sku": "LUNICA-REAL-037",
+    "name": "Tratamiento Bio-Repolarizador Capilar Milagros - 450 ml",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-MILAGROS-BIO",
+    "row": 37,
+    "file": "37.webp",
+    "sha256": "a27cc44a0ac884938227091b4b7c2caa9924368ac12430bd85f4b5a6cfc99927"
+  },
+  {
+    "sku": "LUNICA-REAL-038",
+    "name": "Shampoo Bio-repolarizador - 450ml",
+    "kind": "simple",
+    "parent": "",
+    "row": 38,
+    "file": "38.webp",
+    "sha256": "4705c183177e44d03c1b94e8800a40d28802b1cb069e94ead3e4d3ba707b6104"
+  },
+  {
+    "sku": "LUNICA-REAL-039",
+    "name": "Shampoo Crecimiento con Extracto de Cebolla y Péptidos Milagros - 450 ml",
+    "kind": "simple",
+    "parent": "",
+    "row": 39,
+    "file": "39.webp",
+    "sha256": "7b8f1dc104b5a2bc99a16b20560c0f8c6dd7b06d54619c243bd296288d10cb59"
+  },
+  {
+    "sku": "LUNICA-REAL-040",
+    "name": "Doypack Bio Repolarizador Capilar Milagros - 100 g",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-MILAGROS-BIO",
+    "row": 40,
+    "file": "40.webp",
+    "sha256": "5fad98c06e782e99e922d35a290bae1d736547431b478d84c3029ffb6d3dbb7d"
+  },
+  {
+    "sku": "LUNICA-REAL-G-MILAGRO-HERBAL",
+    "name": "Acondicionador Milagro Herbal",
+    "kind": "variable",
+    "parent": "",
+    "row": 41,
+    "file": "41.webp",
+    "sha256": "04641b0b37bd13c29b7a18b643e0575b694e2b1a3b940bfcc1cdfeceed36c04d",
+    "cover": "LUNICA-REAL-041"
+  },
+  {
+    "sku": "LUNICA-REAL-041",
+    "name": "Doypack Acondicionador Milagro Herbal - 100 g",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-MILAGRO-HERBAL",
+    "row": 41,
+    "file": "41.webp",
+    "sha256": "04641b0b37bd13c29b7a18b643e0575b694e2b1a3b940bfcc1cdfeceed36c04d"
+  },
+  {
+    "sku": "LUNICA-REAL-042",
+    "name": "Mascarilla Professional Reparación Intensiva Milagros - 450 ml",
+    "kind": "simple",
+    "parent": "",
+    "row": 42,
+    "file": "42.webp",
+    "sha256": "704bdc323186e5953095f53ca95e9fe7c64b5c267abc88e8bdcfade7cd54c07d"
+  },
+  {
+    "sku": "LUNICA-REAL-043",
+    "name": "Acondicionador Milagro Herbal - 450 ml",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-MILAGRO-HERBAL",
+    "row": 43,
+    "file": "43.webp",
+    "sha256": "2b4c030916c62123f0e97752e24812c4a4b8aecdf9d7bfa9936cae52ed361ea4"
+  },
+  {
+    "sku": "LUNICA-REAL-044",
+    "name": "Shampoo Professional Reparación Intensiva Milagros - 300 ml",
+    "kind": "simple",
+    "parent": "",
+    "row": 44,
+    "file": "44.webp",
+    "sha256": "45753f74047dd422fdd3859a2b95d667954e8733febd849646bf7472ea30b0ad"
+  },
+  {
+    "sku": "LUNICA-REAL-045",
+    "name": "De todito pequeño - BBQ",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-DE-TODITO",
+    "row": 45,
+    "file": "45.webp",
+    "sha256": "1356174cd35503357a0f196f3471d6c8ca199c1c7634216afa240bc3d84ad7b7"
+  },
+  {
+    "sku": "LUNICA-REAL-046",
+    "name": "De todito pequeño - Limón",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-DE-TODITO",
+    "row": 46,
+    "file": "46.webp",
+    "sha256": "485e9c90138954bf7a2143c59f7ba6764ad89bcd2a127e7b1e7815ed29ca14c4"
+  },
+  {
+    "sku": "LUNICA-REAL-047",
+    "name": "Galletas festival - Chocolate",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-FESTIVAL",
+    "row": 47,
+    "file": "47.webp",
+    "sha256": "147ebbc7d8f19382ea0bcdf87ba88be0d585617a3f66d6cf52323c53bfb67a03"
+  },
+  {
+    "sku": "LUNICA-REAL-048",
+    "name": "Galletas festival - Coco",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-FESTIVAL",
+    "row": 48,
+    "file": "48.webp",
+    "sha256": "c28e01e718b1d3aac35e9994925d15a41d59c09e57f6489baca332db9f6d746e"
+  },
+  {
+    "sku": "LUNICA-REAL-049",
+    "name": "Galletas festival - Fresa",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-FESTIVAL",
+    "row": 49,
+    "file": "49.webp",
+    "sha256": "18c60a5b86e76d8d18532ef3a9a2c32160126012a00090063a870af4c6406e7b"
+  },
+  {
+    "sku": "LUNICA-REAL-050",
+    "name": "Galletas festival - Limón",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-FESTIVAL",
+    "row": 50,
+    "file": "50.webp",
+    "sha256": "ef758b298812c75ef74d1fc63521cc0d9927a3144ab59ae9967989ed4cc25d7a"
+  },
+  {
+    "sku": "LUNICA-REAL-051",
+    "name": "Postobon grande - Uva",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-POSTOBON",
+    "row": 51,
+    "file": "51.webp",
+    "sha256": "f1093efa7f9c47306010d890476c77929ffc555594c3b34dcce12dd7fff1c78a"
+  },
+  {
+    "sku": "LUNICA-REAL-052",
+    "name": "Postobon grande - Manzana",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-POSTOBON",
+    "row": 52,
+    "file": "52.webp",
+    "sha256": "751d9c09fe03bde1f916fb367ef24613e92bace0e4207710f5a585600eedd5ee"
+  },
+  {
+    "sku": "LUNICA-REAL-053",
+    "name": "Postobon pequeño - Uva",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-POSTOBON",
+    "row": 53,
+    "file": "53.webp",
+    "sha256": "12cb6d8cc2cb13695499bc5407dd9736191ee991f5eec24a12a5f15e363cd477"
+  },
+  {
+    "sku": "LUNICA-REAL-054",
+    "name": "Galletas amor - Limón",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-AMOR",
+    "row": 54,
+    "file": "54.webp",
+    "sha256": "1378c6e14f5969e6979b5beeae271433c310ebc805b421112ccddc90f32a9959"
+  },
+  {
+    "sku": "LUNICA-REAL-055",
+    "name": "Galletas amor - Fresa",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-AMOR",
+    "row": 55,
+    "file": "55.webp",
+    "sha256": "53513cf9c49f1325194c5b957e31b22b8704a70df4b7e1b19069fed47959c48b"
+  },
+  {
+    "sku": "LUNICA-REAL-056",
+    "name": "Galletas amor - Chocolate",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-AMOR",
+    "row": 56,
+    "file": "56.webp",
+    "sha256": "88ca398e8faefd456a7638e13a274c2d48cf85d607f58ef991c83e7fe1683539"
+  },
+  {
+    "sku": "LUNICA-REAL-057",
+    "name": "Tortolines - Dulces",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-TORTOLINES",
+    "row": 57,
+    "file": "57.webp",
+    "sha256": "0126c9a58a06780868adba70f16bb2626f37f293e42d342488d18803bf5c370b"
+  },
+  {
+    "sku": "LUNICA-REAL-058",
+    "name": "Tortolines - Picantes",
+    "kind": "variation",
+    "parent": "LUNICA-REAL-G-TORTOLINES",
+    "row": 58,
+    "file": "58.webp",
+    "sha256": "76c2320a895dd1e5498775a6aabc6d4066936a0b5569db7949ba156174f1236e"
+  }
+]

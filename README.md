@@ -179,3 +179,25 @@ Las tarifas, transportistas, cupones y credenciales siguen en sus ajustes existe
 El precio ausente corresponde a **Hits pequeño lulo**, fila 18, y queda vacío. Las fórmulas fotográficas del Excel devolvían `#VALUE!` al leer sus resultados guardados. Las asociaciones se recuperaron mediante la fila y el nombre exacto de `Correspondencia_productos.csv`, que coincidieron en las 56 filas. Las fotos suministradas se convirtieron a JPEG, se centraron sobre un lienzo blanco y se conservaron sus envases y etiquetas. Por referencia quedan pendientes el IVA, las existencias, el peso, las dimensiones, los códigos de barras y la información obligatoria de alimentos o cosméticos que corresponda. Las 9 descripciones facilitadas son las únicas incorporadas.
 
 El carrusel muestra «Pedidos desde 25 €» con el importe configurado en **Reglas de pedido**. El texto se acortó sin modificar el cálculo del mínimo.
+
+## Actualizar solo las fotos del catálogo real
+
+El plugin independiente **La Única – Fotos del catálogo** utiliza las 56 fotos WebP de 800 × 800 y las aplica a un máximo de 70 fichas existentes: 16 productos simples, 40 variantes y las 14 portadas de familias. Cada portada conserva la referencia inicial de su familia. La correspondencia se comprobó entre `indice.csv` del ZIP original y el manifiesto del catálogo real. La herramienta verifica también el SKU, el tipo de producto y, en cada variante, su familia y opción en WooCommerce.
+
+### Instalar y aplicar en XAMPP
+
+1. Guarda una copia de la base de datos en phpMyAdmin y de `C:\xampp\htdocs\wordpress-la-unica\wp-content\uploads`. Conserva las imágenes antiguas en la biblioteca de medios para poder restaurarlas.
+2. En `http://localhost/wordpress-la-unica/wp-admin/`, entra como administrador y abre **Plugins → Añadir nuevo → Subir plugin**. Sube [el ZIP de Fotos del catálogo](dist/la-unica-fotos-catalogo.zip) y actívalo. Si PHP rechaza el tamaño del ZIP, descomprímelo y copia la carpeta `la-unica-fotos-catalogo` dentro de `wp-content/plugins`. Actívalo desde **Plugins instalados**.
+3. Abre **WooCommerce → Fotos de La Única**. Compara la foto actual con la propuesta y revisa las incidencias. Si un SKU falta, está duplicado, está en la papelera o la familia o variedad difiere, esa ficha queda fuera del lote. La vista previa se regenera al cambiar de página o al acabar un lote.
+4. Marca la confirmación y pulsa **Actualizar siguiente lote**. Cada lote cambia hasta ocho fichas. Repite hasta que el contador indique que no quedan correspondencias listas. El registro identifica cada SKU y los adjuntos anterior y nuevo. Los envíos repetidos de una misma vista previa se rechazan.
+5. Comprueba en una ficha real que al elegir sabores o tamaños cambia la foto. Revisa las tarjetas y la galería en móvil, tableta y ordenador. Las fotos sustituidas se conservan en Medios y las imágenes secundarias de galería conservan su asignación.
+
+### Revertir
+
+En la misma pantalla, marca la confirmación de **Revertir siguiente lote** y repite hasta terminar. Se restablece el adjunto anterior o la ausencia de imagen propia, si era el estado original. Las ediciones manuales posteriores se conservan y se listan como incidencias. Los adjuntos WebP quedan en la biblioteca de medios para reutilizarlos. La herramienta trabaja sobre la imagen principal y conserva el resto de datos del producto y la demostración.
+
+### Calidad de los originales
+
+Las 56 fotos se centraron y ajustaron proporcionalmente sobre lienzo blanco. Se retiraron márgenes blancos o casi blancos y se conservaron el producto, sus etiquetas y el fondo sombreado que venía unido a algunas fotos. Todas las fuentes tienen menos detalle que el tamaño final. Se identificaron 10 casos críticos con menos de 200 píxeles útiles en el lado mayor y 10 casos de baja resolución, entre 200 y 399 píxeles. La ampliación mantiene la presentación uniforme y el límite de detalle de cada original.
+
+Consulta el [informe de las 56 fotografías](plugins/la-unica-fotos-catalogo/data/informe.csv) para ver los nombres originales, SKU, familia, dimensiones, resolución y tamaño antes y después.
