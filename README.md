@@ -36,9 +36,9 @@ Después de copiar la carpeta completa y activar el tema en tu WordPress local d
 
 1. Abre **WooCommerce → Demostración La Única** con una cuenta de administración de la tienda.
 2. Pulsa **Importar productos de demostración**. WordPress incorpora las imágenes a la biblioteca y WooCommerce crea los productos, las categorías y el atributo global **Origen** según haga falta. El resumen indica cuántos productos se han creado u omitido y si hubo algún error.
-3. Abre la portada y comprueba **Compra por origen**, **Ofertas destacadas** y **Productos destacados**. Busca `LUNICA-DEMO-` en **Productos** para revisar las seis fichas.
+3. Busca `LUNICA-DEMO-` en **Productos** para revisar las seis fichas. Comprueba que se omiten en **Todos nuestros productos**, **Ofertas destacadas** y **Productos destacados** de la portada.
 
-En una instalación nueva, la importación crea seis artículos con **[DEMO]** en el nombre. El catálogo público solo muestra los que tienen el origen Colombia. Las ilustraciones, los precios y las existencias son de prueba. **Origen** es una clasificación comercial editable en **Productos → Atributos**. Los slugs `origen` y `colombia` enlazan el atributo con la portada. Si los archivos de origen devuelven un 404 tras importar, vuelve a guardar **Ajustes → Enlaces permanentes**.
+En una instalación nueva, la importación crea seis artículos con **[DEMO]** en el nombre. El catálogo público solo muestra los que tienen el origen Colombia. Las ilustraciones, los precios y las existencias son de prueba. **Origen** es una clasificación comercial editable en **Productos → Atributos**. Los slugs `origen` y `colombia` se usan en la navegación del catálogo. Si los archivos de origen devuelven un 404 tras importar, vuelve a guardar **Ajustes → Enlaces permanentes**.
 
 La activación y las actualizaciones del tema no ejecutan el importador. Si vuelves a pulsar el botón, el importador omite los SKU existentes y crea solo los que falten. El CSV y las imágenes ya viajan dentro de la carpeta del tema, por lo que basta con copiar esa carpeta.
 
@@ -151,7 +151,7 @@ Las tarifas, transportistas, cupones y credenciales siguen en sus ajustes existe
 ### Preparar XAMPP
 
 1. Cierra las ediciones del catálogo y guarda una copia de la base de datos en phpMyAdmin y de `wp-content/uploads`. Conserva también una copia de la carpeta del tema. Las copias quedan en tu equipo.
-2. Descarga el ZIP del proyecto y sustituye la carpeta `C:\xampp\htdocs\wordpress-la-unica\wp-content\themes\multitienda-la-unica` por la carpeta interior del mismo nombre (tema 1.5.2). Inicia Apache y MariaDB y abre el escritorio en `http://localhost/wordpress-la-unica/wp-admin/`.
+2. Descarga el ZIP del proyecto y sustituye la carpeta `C:\xampp\htdocs\wordpress-la-unica\wp-content\themes\multitienda-la-unica` por la carpeta interior del mismo nombre (tema 1.5.3). Inicia Apache y MariaDB y abre el escritorio en `http://localhost/wordpress-la-unica/wp-admin/`.
 3. Sube [La Única – Catálogo real](dist/la-unica-catalogo-real.zip) desde **Plugins → Añadir nuevo → Subir plugin** y actívalo. El plugin incluye los datos revisados del Excel y sus fotografías optimizadas. Mantén activos WooCommerce y los plugins comerciales que ya utilizas.
 
 ### Revisar, importar y retirar la demostración
@@ -201,3 +201,7 @@ En la misma pantalla, marca la confirmación de **Revertir siguiente lote** y re
 Las 56 fotos se centraron y ajustaron proporcionalmente sobre lienzo blanco. Se retiraron márgenes blancos o casi blancos y se conservaron el producto, sus etiquetas y el fondo sombreado que venía unido a algunas fotos. Todas las fuentes tienen menos detalle que el tamaño final. Se identificaron 10 casos críticos con menos de 200 píxeles útiles en el lado mayor y 10 casos de baja resolución, entre 200 y 399 píxeles. La ampliación mantiene la presentación uniforme y el límite de detalle de cada original.
 
 Consulta el [informe de las 56 fotografías](plugins/la-unica-fotos-catalogo/data/informe.csv) para ver los nombres originales, SKU, familia, dimensiones, resolución y tamaño antes y después.
+
+## Productos en la portada
+
+**Todos nuestros productos**, justo debajo de **Compra por categorías**, muestra hasta 16 fichas publicadas y visibles en el catálogo, con el botón **Ver todos los productos** para abrir la tienda completa, con sus filtros. Las secciones de portada omiten los SKU de demostración. En productos variables, WooCommerce muestra el precio o el rango disponible y enlaza a la ficha para elegir sabor o tamaño. Si instalaste **Fotos de La Única** y aplicaste los lotes, las tarjetas y las variantes utilizan las fotos WebP ya asignadas. El atributo **Origen** se sigue gestionando en WooCommerce.

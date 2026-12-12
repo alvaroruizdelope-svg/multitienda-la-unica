@@ -34,7 +34,13 @@
 			<p class="empty-state"><?php esc_html_e( 'Las categorías aparecerán cuando haya productos publicados en ellas.', 'multitienda-la-unica' ); ?></p>
 		<?php endif; ?>
 	</section>
-	<?php get_template_part( 'template-parts/shop-origins' ); ?>
+	<section class="home-section" aria-labelledby="all-products-heading">
+		<h2 id="all-products-heading"><?php esc_html_e( 'Todos nuestros productos', 'multitienda-la-unica' ); ?></h2>
+		<?php la_unica_home_products( 'products', array( 'limit' => 16 ), __( 'El catálogo estará disponible cuando se publiquen los productos.', 'multitienda-la-unica' ) ); ?>
+		<?php if ( function_exists( 'WC' ) ) : ?>
+			<p><a class="button-primary" href="<?php echo esc_url( la_unica_shop_url() ); ?>"><?php esc_html_e( 'Ver todos los productos', 'multitienda-la-unica' ); ?> <span aria-hidden="true">→</span></a></p>
+		<?php endif; ?>
+	</section>
 	<section id="ofertas" class="home-section" aria-labelledby="offers-heading">
 		<h2 id="offers-heading"><?php esc_html_e( 'Ofertas destacadas', 'multitienda-la-unica' ); ?></h2>
 		<?php la_unica_home_products( 'sale_products', array(), __( 'En este momento no hay ofertas activas.', 'multitienda-la-unica' ) ); ?>

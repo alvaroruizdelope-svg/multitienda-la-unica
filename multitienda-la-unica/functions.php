@@ -178,12 +178,34 @@ function la_unica_home_products( $type, $attributes, $empty_message ) {
 		return;
 	}
 
+	$exclude_demo = static function ( $query ) {
+		$meta = array( 'relation' => 'AND' );
+		if ( ! empty( $query['meta_query'] ) ) {
+			$meta[] = $query['meta_query'];
+		}
+		$meta[] = array(
+			'relation' => 'OR',
+			array( 'key' => '_sku', 'compare' => 'NOT EXISTS' ),
+			array( 'key' => '_sku', 'value' => 'LUNICA-DEMO-', 'compare' => 'NOT LIKE' ),
+		);
+		$query['meta_query'] = $meta;
+		return $query;
+	};
+	add_filter( 'woocommerce_shortcode_products_query', $exclude_demo );
+	try {
+		$products = new WC_Shortcode_Products( array_merge( array( 'limit' => 4, 'columns' => 4 ), $attributes ), $type );
+	} finally {
+		remove_filter( 'woocommerce_shortcode_products_query', $exclude_demo );
+	}
+
 	$empty_hook = "woocommerce_shortcode_{$type}_loop_no_results";
 	add_action( $empty_hook, $show_empty );
-	$products = new WC_Shortcode_Products( array_merge( array( 'limit' => 4, 'columns' => 4 ), $attributes ), $type );
-	// WooCommerce genera las tarjetas y sus controles de compra.
-	echo $products->get_content(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	remove_action( $empty_hook, $show_empty );
+	try {
+		// WooCommerce genera las tarjetas, los precios y los enlaces de compra.
+		echo $products->get_content(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	} finally {
+		remove_action( $empty_hook, $show_empty );
+	}
 }
 
 if ( is_admin() ) {
